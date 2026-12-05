@@ -1,0 +1,54 @@
+{
+  "random_seed": 42,
+  "target_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "actual_counts": {
+    "train": 2799,
+    "validation": 601,
+    "test": 600,
+    "total": 4000
+  },
+  "actual_ratios": {
+    "train": 0.6997,
+    "validation": 0.1502,
+    "test": 0.15
+  },
+  "num_groups": 3673,
+  "num_exact_duplicate_groups": 25,
+  "num_near_duplicate_groups": 89,
+  "similarity_threshold": 0.85,
+  "group_stats": {
+    "total_records": 4000,
+    "num_groups": 3673,
+    "singleton_groups": 3584,
+    "multi_record_groups": 89,
+    "num_exact_duplicate_groups": 25,
+    "num_near_duplicate_groups": 89,
+    "similarity_threshold": 0.85,
+    "largest_group_size": 21,
+    "mean_group_size": 1.089,
+    "median_group_size": 1.0
+  },
+  "tfidf_shapes": {
+    "train_word_shape": [
+      2799,
+      7820
+    ],
+    "train_char_shape": [
+      2799,
+      14596
+    ],
+    "val_word_shape": [
+      601,
+      7820
+    ],
+    "test_word_shape": [
+      600,
+      7820
+    ]
+  },
+  "reproducible": true
+}
