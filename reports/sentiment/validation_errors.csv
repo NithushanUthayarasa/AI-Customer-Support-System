@@ -1,0 +1,61 @@
+Ticket ID,True Sentiment,Predicted Sentiment,decision_score,Ticket Subject,Ticket Description
+394,Positive,Neutral,0.2015,Delivery problem,"I'm having an issue with the {product_purchased}. Please assist. I try to do my best to answer every question within my allotted time. In the meantime, you can visit my Store and I am happy to answer your questions. I've noticed a sudden decrease in battery life on my {product_purchased}. It used to last much longer."
+799,Negative,Neutral,0.7189,Peripheral compatibility,I'm having an issue with the {product_purchased}. Please assist. I don't really know why this is going on so well. Maybe I have it broken in a certain way or maybe I just never bought it from him yet. I've checked the device settings and made sure that everything is configured correctly.
+1156,Positive,Neutral,0.1586,Payment issue,"I'm having an issue with the {product_purchased}. Please assist.
+
+The product is already in stock. Please try again later.
+
+We take great pride in Electronics. When we are the only supplier to provide this service I've tried clearing the cache and data for the {product_purchased} app, but the issue persists."
+1666,Positive,Neutral,0.85,Cancellation request,"I'm having an issue with the {product_purchased}. Please assist. The product is in your cart.
+
+Satisfied that you have received the product and received the correct information?
+
+
+We'll be waiting in an hour I've noticed a sudden decrease in battery life on my {product_purchased}. It used to last much longer."
+2043,Negative,Neutral,1.0627,Software bug,"I'm having an issue with the {product_purchased}. Please assist. It's not a problem on our end. Also, please contact me if this does not work on your device or if I think there's some extra lag (like I've tried clearing the cache and data for the {product_purchased} app, but the issue persists."
+2062,Neutral,Negative,0.717,Refund request,"I'm having an issue with the {product_purchased}. Please assist. As you'd expect from a small manufacturer, if there are an ""excellent quality"" for a product, we can't do anything about it that might change. I'm worried that the issue might be hardware-related and might require repair or replacement."
+2370,Negative,Neutral,0.0498,Delivery problem,"I'm having an issue with the {product_purchased}. Please assist. The product was just bought, but I'm very unhappy! (No, I haven't seen it, no idea how I got it or how it came to me I've noticed a sudden decrease in battery life on my {product_purchased}. It used to last much longer."
+2894,Neutral,Negative,0.8819,Payment issue,"I'm having an issue with the {product_purchased}. Please assist.
+
+My code is out of date and it may contain errors. If you experience any issues please send an issue.
+
+If you encounter errors please help me I've followed the troubleshooting steps mentioned in the user manual, but the issue persists."
+3408,Positive,Neutral,0.9034,Product setup,"I'm having an issue with the {product_purchased}. Please assist.
+
+We hope that once we have this issue resolved, we will release you a new version that contains such an issue. I've reviewed the troubleshooting steps on the official support website, but they didn't resolve the problem."
+3413,Positive,Neutral,0.062,Peripheral compatibility,"I'm having trouble connecting my {product_purchased} to my home Wi-Fi network. It doesn't detect any networks, although other devices are connecting fine. What can be done to resolve this issue?
+
+It would be great I rely heavily on my {product_purchased} for my daily tasks, and this issue is hindering my productivity."
+3799,Positive,Neutral,0.8991,Product recommendation,"I'm having an issue with the {product_purchased}. Please assist. Please support my project. Thank you.
+
+Thanks very much!
+
+Thanks also to my friend and my friends at the forums for the awesome service. :) I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?"
+4625,Negative,Neutral,0.467,Product compatibility,"I'm having an issue with the {product_purchased}. Please assist. If you can't find the purchase address, go to my cart on Amazon.com.
+
+The only thing I see people use is as 'excessive' I'm not sure if this issue is specific to my device or if others have reported similar problems."
+5379,Negative,Neutral,0.3231,Payment issue,I'm having an issue with the {product_purchased}. Please assist. I didn't get a lot. The only reason I wanted this was to add some functionality that worked in a few other areas. Also I've been really frustrated because I need assistance as soon as possible because it's affecting my work and productivity.
+7471,Positive,Neutral,1.0617,Peripheral compatibility,"I'm having an issue with the {product_purchased}. Please assist.
+
+I need to verify that the product was offered for a fee.
+
+(Sorry, this problem is resolved within 24 hours.)
+
+You have an I've followed online tutorials and community forums to troubleshoot the issue, but no luck so far."
+7628,Positive,Neutral,1.1065,Delivery problem,"I'm having an issue with the {product_purchased}. Please assist. Please help get this resolved.
+
+8.1.1 The products are ordered according to instructions and will not be shipped over the same or higher order. I've followed online tutorials and community forums to troubleshoot the issue, but no luck so far."
+7825,Positive,Neutral,0.7241,Product setup,"I'm having an issue with the {product_purchased}. Please assist.
+
+You made it!
+
+You made it! Click here to buy an amazing, awesome-looking, super-secret product every single time we make it I've tried troubleshooting steps mentioned in the user manual, but the issue persists."
+7881,Neutral,Negative,0.5688,Account access,"I'm having an issue with the {product_purchased}. Please assist. It will cost the {product_purchased}. This will not be refunded for any loss or damage caused by the product. I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?"
+8141,Positive,Negative,-0.2422,Payment issue,"I'm having an issue with the {product_purchased}. Please assist.
+
+5.9
+
+Fixed a bug where the new account was not receiving notification of new purchases.
+
+
+Please report errors through the App Store. I've tried using different cables, adapters, or peripherals with my {product_purchased}, but the issue persists."
