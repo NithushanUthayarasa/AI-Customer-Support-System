@@ -1,0 +1,8 @@
+Ticket ID,True Intent,Predicted Intent,max_class_probability,Ticket Subject,Ticket Description
+1767,Service,Technical,0.7609,Network problem,"I'm having an issue with the {product_purchased}. Please assist.
+
+The items purchased are available for purchase (not delivered in time until shipping) within the company's delivery service, but we will ship them to our doorstep within This problem started occurring after the recent software update. I haven't made any other changes to the device."
+4771,Billing,Technical,0.5302,Payment issue,"My {product_purchased} is making strange noises and not functioning properly. I suspect there might be a hardware issue. Can you please help me with this? Also I had no idea who you were, I can't remember a name so I've checked the device settings and made sure that everything is configured correctly."
+5295,Service,Technical,0.7186,Delivery problem,"The {product_purchased} is unable to establish a stable internet connection. It keeps disconnecting intermittently. How can I troubleshoot this network problem?
+
+When troubleshooting your connection, you will need to follow these steps: The issue I'm facing is intermittent. Sometimes it works fine, but other times it acts up unexpectedly."
