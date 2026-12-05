@@ -1,0 +1,66 @@
+{
+  "overall": {
+    "accuracy": 0.2845,
+    "macro_precision": 0.2859,
+    "macro_recall": 0.2845,
+    "macro_f1": 0.2846,
+    "weighted_f1": 0.285,
+    "error_count": 430
+  },
+  "per_class": [
+    {
+      "class": "Low",
+      "precision": 0.2544,
+      "recall": 0.2925,
+      "f1": 0.2722,
+      "support": 147
+    },
+    {
+      "class": "Medium",
+      "precision": 0.2966,
+      "recall": 0.2829,
+      "f1": 0.2896,
+      "support": 152
+    },
+    {
+      "class": "High",
+      "precision": 0.3147,
+      "recall": 0.2866,
+      "f1": 0.3,
+      "support": 157
+    },
+    {
+      "class": "Critical",
+      "precision": 0.2778,
+      "recall": 0.2759,
+      "f1": 0.2768,
+      "support": 145
+    }
+  ],
+  "confusion_matrix": [
+    [
+      43,
+      34,
+      31,
+      39
+    ],
+    [
+      46,
+      43,
+      27,
+      36
+    ],
+    [
+      43,
+      40,
+      45,
+      29
+    ],
+    [
+      37,
+      28,
+      40,
+      40
+    ]
+  ]
+}
