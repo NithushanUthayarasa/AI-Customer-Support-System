@@ -53,3 +53,13 @@ pytest -q
 
 ### Report Location
 - `reports/eda_ml_problem_definition.md`
+
+## ML Pipeline Workflow
+
+Data Foundation → Label Engineering → Intent Weak Labeling → Intent Label Audit & Correction → Sentiment Label Engineering → Label Validation → Leakage-Safe Split → Model Training → Evaluation
+
+### Task 2.1.1 — Intent Label Audit & Correction
+- **Run Audit & Correction:** `python src/labeling/run_intent_audit.py`
+- **Corrected Dataset (v2):** `data/processed/customer_support_intent_labeled_v2.csv` (preserves Task 2.1 `customer_support_intent_labeled.csv` unchanged)
+- **Audit Review Sample (PII-Free):** `data/processed/intent_label_audit_review.csv`
+- **Audit Report:** `reports/intent_label_audit_report.md`

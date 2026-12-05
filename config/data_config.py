@@ -18,6 +18,19 @@ SAMPLED_OUTPUT_PATH = SAMPLED_DATA_DIR / "customer_support_4000_raw.csv"
 DATA_QUALITY_REPORT_PATH = REPORTS_DIR / "data_quality_report.md"
 EDA_REPORT_PATH = REPORTS_DIR / "eda_ml_problem_definition.md"
 
+# Task 2.1 — Intent Labeling Configuration
+INTENT_INPUT_DATASET = SAMPLED_OUTPUT_PATH
+INTENT_OUTPUT_DATASET = PROCESSED_DATA_DIR / "customer_support_intent_labeled.csv"
+INTENT_MANUAL_REVIEW_DATASET = PROCESSED_DATA_DIR / "intent_manual_review_sample.csv"
+INTENT_REPORT_PATH = REPORTS_DIR / "intent_labeling_report.md"
+VALID_INTENTS = ["Billing", "Technical", "Account", "Service", "General"]
+
+# Task 2.1.1 — Intent Label Audit & Correction Configuration
+INTENT_AUDIT_INPUT_DATASET = INTENT_OUTPUT_DATASET
+INTENT_AUDIT_OUTPUT_DATASET = PROCESSED_DATA_DIR / "customer_support_intent_labeled_v2.csv"
+INTENT_AUDIT_REVIEW_DATASET = PROCESSED_DATA_DIR / "intent_label_audit_review.csv"
+INTENT_AUDIT_REPORT_PATH = REPORTS_DIR / "intent_label_audit_report.md"
+
 # Sampling Parameters
 RANDOM_STATE = 42
 SAMPLE_SIZE = 4000
