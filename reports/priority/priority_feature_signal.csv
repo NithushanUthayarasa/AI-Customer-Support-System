@@ -1,0 +1,6 @@
+feature,unique_values,mutual_info_bits,conditional_entropy_bits,normalized_cond_entropy,majority_baseline_acc
+Product Purchased,42,0.029005,1.9707,0.9855,0.308
+Ticket Subject,16,0.012314,1.9874,0.9938,0.2883
+Ticket Channel,4,0.004259,1.9955,0.9979,0.2769
+Ticket Type,5,0.002769,1.997,0.9986,0.2719
+Customer Gender,3,0.001351,1.9984,0.9993,0.2619

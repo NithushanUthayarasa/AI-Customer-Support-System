@@ -1,0 +1,271 @@
+Anon_ID,Ticket Subject,Ticket Description,Ticket Priority,Ticket Type
+VAL_000,Product compatibility,"I'm having an issue with the {product_purchased}. Please assist.
+
+[01:13:12] [Client thread/ERROR] [FML]: Unable to remove a config variable from net.minecraft.inventory.ItemStack I've checked for any available software updates for my {product_purchased}, but there are none.",Medium,Product inquiry
+VAL_001,Delivery problem,"I'm having trouble connecting my {product_purchased} to my home Wi-Fi network. It doesn't detect any networks, although other devices are connecting fine. What can be done to resolve this issue?
+
+I try downloading the I've reviewed the troubleshooting steps on the official support website, but they didn't resolve the problem.",Low,Refund request
+VAL_002,Peripheral compatibility,"I'm having trouble connecting my {product_purchased} to my home Wi-Fi network. It doesn't detect any networks, although other devices are connecting fine. What can be done to resolve this issue?
+
+To fix this issue I've followed online tutorials and community forums to troubleshoot the issue, but no luck so far.",Medium,Cancellation request
+VAL_003,Hardware issue,I'm having an issue with the {product_purchased}. Please assist. I've noticed a sudden decrease in battery life on my {product_purchased}. It used to last much longer.,Critical,Billing inquiry
+VAL_004,Display issue,"I'm having an issue with the {product_purchased}. Please assist. I've tried different settings and configurations on my {product_purchased}, but the issue persists.",Low,Refund request
+VAL_005,Product recommendation,"I'm having an issue with the {product_purchased}. Please assist. {{product_price}} {product_time}} </div>
+
+To add this to a config/custom.c:
+
+{ ""product_url I've followed the troubleshooting steps mentioned in the user manual, but the issue persists.",High,Cancellation request
+VAL_006,Product recommendation,"I'm unable to access my {product_purchased} account. It keeps displaying an 'Invalid Credentials' error, even though I'm using the correct login information. How can I regain access to my account?
+
+You're I've already contacted customer support multiple times, but the issue remains unresolved.",Medium,Billing inquiry
+VAL_007,Data loss,"I'm unable to access my {product_purchased} account. It keeps displaying an 'Invalid Credentials' error, even though I'm using the correct login information. How can I regain access to my account?
+
+Once I I've checked for any available software updates for my {product_purchased}, but there are none.",High,Cancellation request
+VAL_008,Product setup,"I'm having an issue with the {product_purchased}. Please assist. My shop's prices are a little different than normal from where I live. -J.
+
+We have a couple of guys who buy everything and the sales assistant I've followed the troubleshooting steps mentioned in the user manual, but the issue persists.",Low,Technical issue
+VAL_009,Peripheral compatibility,"I'm unable to access my {product_purchased} account. It keeps displaying an 'Invalid Credentials' error, even though I'm using the correct login information. How can I regain access to my account?
+
+You can I've checked for any available software updates for my {product_purchased}, but there are none.",Medium,Billing inquiry
+VAL_010,Delivery problem,"I'm having an issue with the {product_purchased}. Please assist. I've performed a factory reset on my {product_purchased}, hoping it would resolve the problem, but it didn't help.",Medium,Technical issue
+VAL_011,Hardware issue,"I'm having an issue with the {product_purchased}. Please assist.
+
+Click here to create your order with: I'm using the original charger that came with my {product_purchased}, but it's not charging properly.",Low,Cancellation request
+VAL_012,Refund request,"I'm having an issue with the {product_purchased}. Please assist. I can check this out here.
+
+A couple weeks ago I found a lot of my friends that were interested in the new product. So, I made my I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",Critical,Technical issue
+VAL_013,Payment issue,"I'm having an issue with the {product_purchased}. Please assist.
+
+The product is already in stock. Please try again later.
+
+We take great pride in Electronics. When we are the only supplier to provide this service I've tried clearing the cache and data for the {product_purchased} app, but the issue persists.",Medium,Refund request
+VAL_014,Product compatibility,"I'm having an issue with the {product_purchased}. Please assist. I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",High,Refund request
+VAL_015,Hardware issue,"I'm having an issue with the {product_purchased}. Please assist. I've performed a factory reset on my {product_purchased}, hoping it would resolve the problem, but it didn't help.",Low,Cancellation request
+VAL_016,Software bug,"I'm having an issue with the {product_purchased}. Please assist. This was $12.96. The order has been cancelled due to a billing error. We'll email you a confirmation using the above information. This is not a I've performed a factory reset on my {product_purchased}, hoping it would resolve the problem, but it didn't help.",Medium,Refund request
+VAL_017,Software bug,"I'm having an issue with the {product_purchased}. Please assist. Thank you I'm experiencing this issue on multiple devices of the same model, so it seems to be a widespread problem.",High,Billing inquiry
+VAL_018,Product compatibility,"I'm having trouble connecting my {product_purchased} to my home Wi-Fi network. It doesn't detect any networks, although other devices are connecting fine. What can be done to resolve this issue? My $40 laptop is not I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",Medium,Product inquiry
+VAL_019,Refund request,"I'm having an issue with the {product_purchased}. Please assist. <li>Sorry about the error. I was trying to open the app by name, but this is not a valid product. You can only open an app by I've noticed a peculiar error message popping up on my {product_purchased} screen. It says '{error_message}'. What does it mean?",Critical,Billing inquiry
+VAL_020,Payment issue,"I'm unable to access my {product_purchased} account. It keeps displaying an 'Invalid Credentials' error, even though I'm using the correct login information. How can I regain access to my account?
+
+The best I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",High,Product inquiry
+VAL_021,Installation support,"I'm facing a problem with my {product_purchased}. The {product_purchased} is not turning on. It was working fine until yesterday, but now it doesn't respond. I am sure it works fine, but my I've already contacted customer support multiple times, but the issue remains unresolved.",Critical,Billing inquiry
+VAL_022,Installation support,"My {product_purchased} is making strange noises and not functioning properly. I suspect there might be a hardware issue. Can you please help me with this?
+
+
+Thanks!
+
+
+--
+
+CJ This problem started occurring after the recent software update. I haven't made any other changes to the device.",Low,Cancellation request
+VAL_023,Product recommendation,"My {product_purchased} crashed, and I lost all the data stored on it. Is there any way to recover the lost data?
+
+Why should the original user lose the lost data? Well, I'm very good at this I've already contacted customer support multiple times, but the issue remains unresolved.",Low,Cancellation request
+VAL_024,Peripheral compatibility,"I'm unable to access my {product_purchased} account. It keeps displaying an 'Invalid Credentials' error, even though I'm using the correct login information. How can I regain access to my account?
+
+The correct I've noticed a peculiar error message popping up on my {product_purchased} screen. It says '{error_message}'. What does it mean?",Low,Technical issue
+VAL_025,Delivery problem,"I've accidentally deleted important data from my {product_purchased}. Is there any way to recover the deleted files? I need them urgently.
+
+You are able to delete any personal data in your data. To do this click on the I'm not sure if this issue is specific to my device or if others have reported similar problems.",High,Billing inquiry
+VAL_026,Display issue,"I'm having an issue with the {product_purchased}. Please assist.
+
+If you've seen it before, this is probably your number one choice for the item.
+
+You probably can't decide on an original. I'm unable to find the option to perform the desired action in the {product_purchased}. Could you please guide me through the steps?",Critical,Refund request
+VAL_027,Network problem,"I'm having an issue with the {product_purchased}. Please assist.
+
+The items purchased are available for purchase (not delivered in time until shipping) within the company's delivery service, but we will ship them to our doorstep within This problem started occurring after the recent software update. I haven't made any other changes to the device.",High,Cancellation request
+VAL_028,Network problem,"I'm having an issue with the {product_purchased}. Please assist. I'm experiencing this issue on multiple devices of the same model, so it seems to be a widespread problem.",High,Cancellation request
+VAL_029,Software bug,"I'm facing issues logging into my {product_purchased} account. It says my account is locked. What should I do to unlock it? Is there a way I can force it to unlock? Please share your thoughts in the comments. I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",Low,Refund request
+VAL_030,Refund request,"My {product_purchased} is making strange noises and not functioning properly. I suspect there might be a hardware issue. Can you please help me with this? Thanks! I am very grateful for all your support.
+
+I'll get I've noticed a peculiar error message popping up on my {product_purchased} screen. It says '{error_message}'. What does it mean?",Critical,Refund request
+VAL_031,Hardware issue,"I'm having an issue with the {product_purchased}. Please assist. This error will be logged. Please enable Javascript to view the error. Error: <string name=""category_details_count"" type=""error""> $product_ I've noticed a peculiar error message popping up on my {product_purchased} screen. It says '{error_message}'. What does it mean?",High,Refund request
+VAL_032,Software bug,"I'm having an issue with the {product_purchased}. Please assist. Thank you for your consideration,"" she wrote on a message he sent to friends. ""My husband bought mine a month ago and I have the problem, so I'm I've followed online tutorials and community forums to troubleshoot the issue, but no luck so far.",Critical,Product inquiry
+VAL_033,Battery life,"I'm having an issue with the {product_purchased}. Please assist.
+
+{sizes_for_trucular} {""0"":[1, ""1""][e:6a4,6a58,6 I've performed a factory reset on my {product_purchased}, hoping it would resolve the problem, but it didn't help.",Low,Refund request
+VAL_034,Payment issue,"My {product_purchased} crashed, and I lost all the data stored on it. Is there any way to recover the lost data? I think if it are to be restored and the data restore is to be stored on my account it This problem started occurring after the recent software update. I haven't made any other changes to the device.",Critical,Technical issue
+VAL_035,Product recommendation,"I'm having an issue with the {product_purchased}. Please assist.
+
+}
+
+if ( ProductId. ProductID_OK ) {
+
+return false ;
+
+} else {
+
+return false ; I'm using the original charger that came with my {product_purchased}, but it's not charging properly.",High,Product inquiry
+VAL_036,Delivery problem,"I'm having an issue with the {product_purchased}. Please assist. I've performed a factory reset on my {product_purchased}, hoping it would resolve the problem, but it didn't help.",Medium,Cancellation request
+VAL_037,Hardware issue,"I'm having an issue with the {product_purchased}. Please assist. Thank you for reporting it, I will try my best not to get caught in traffic... if it turns out I am right, I will be able to return this I've tried troubleshooting steps mentioned in the user manual, but the issue persists.",Low,Technical issue
+VAL_038,Installation support,"There seems to be a hardware problem with my {product_purchased}. The screen is flickering, and I'm unable to use it. What should I do? Is there a way to get this fixed - is there a system to help me I'm concerned about the security of my {product_purchased} and would like to ensure that my data is safe.",Medium,Product inquiry
+VAL_039,Payment issue,"I'm unable to access my {product_purchased} account. It keeps displaying an 'Invalid Credentials' error, even though I'm using the correct login information. How can I regain access to my account?
+
+You can I've noticed a sudden decrease in battery life on my {product_purchased}. It used to last much longer.",Critical,Billing inquiry
+VAL_040,Product setup,"I've encountered a data loss issue with my {product_purchased}. All the files and documents seem to have disappeared. Can you guide me on how to retrieve them? Thanks. I've followed the troubleshooting steps mentioned in the user manual, but the issue persists.",Medium,Refund request
+VAL_041,Delivery problem,"I'm having an issue with the {product_purchased}. Please assist.
+
+Please understand that Amazon's ""Amazon Instant Order"" system is only intended for purchasing online. If you own an Amazon Prime membership, please ensure you have some I've noticed a sudden decrease in battery life on my {product_purchased}. It used to last much longer.",High,Refund request
+VAL_042,Product setup,"I'm having an issue with the {product_purchased}. Please assist.
+
+We hope that once we have this issue resolved, we will release you a new version that contains such an issue. I've reviewed the troubleshooting steps on the official support website, but they didn't resolve the problem.",Medium,Refund request
+VAL_043,Peripheral compatibility,"I'm having trouble connecting my {product_purchased} to my home Wi-Fi network. It doesn't detect any networks, although other devices are connecting fine. What can be done to resolve this issue?
+
+It would be great I rely heavily on my {product_purchased} for my daily tasks, and this issue is hindering my productivity.",Medium,Billing inquiry
+VAL_044,Software bug,"My {product_purchased} is making strange noises and not functioning properly. I suspect there might be a hardware issue. Can you please help me with this? Thank you! #2
+
+Troubleshooting Information (Packing): I'm unable to find the option to perform the desired action in the {product_purchased}. Could you please guide me through the steps?",Medium,Technical issue
+VAL_045,Hardware issue,"I'm having trouble connecting my {product_purchased} to my home Wi-Fi network. It doesn't detect any networks, although other devices are connecting fine. What can be done to resolve this issue?
+
+A service such as This problem started occurring after the recent software update. I haven't made any other changes to the device.",High,Refund request
+VAL_046,Product recommendation,"I'm having an issue with the {product_purchased}. Please assist. Please support my project. Thank you.
+
+Thanks very much!
+
+Thanks also to my friend and my friends at the forums for the awesome service. :) I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",Low,Cancellation request
+VAL_047,Data loss,"I've recently set up my {product_purchased}, but it fails to connect to any available networks. What steps should I take to troubleshoot this issue? First and foremost, follow the steps above. Second, make sure the system I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",High,Product inquiry
+VAL_048,Product compatibility,"I'm facing issues logging into my {product_purchased} account. It says my account is locked. What should I do to unlock it?
+
+It may take a bit of time for this page to become visible to certain users, I've tried troubleshooting steps mentioned in the user manual, but the issue persists.",Critical,Refund request
+VAL_049,Data loss,"I'm unable to access my {product_purchased} account. It keeps displaying an 'Invalid Credentials' error, even though I'm using the correct login information. How can I regain access to my account? Here's what you I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",Critical,Refund request
+VAL_050,Product setup,"The {product_purchased} is unable to establish a stable internet connection. It keeps disconnecting intermittently. How can I troubleshoot this network problem?
+
+This is currently not feasible with the OpenPeer network as there are I rely heavily on my {product_purchased} for my daily tasks, and this issue is hindering my productivity.",Critical,Product inquiry
+VAL_051,Payment issue,"There seems to be a hardware problem with my {product_purchased}. The screen is flickering, and I'm unable to use it. What should I do?
+
+Some hardware issues, like the screen being too dark, are easy to This problem started occurring after the recent software update. I haven't made any other changes to the device.",Low,Cancellation request
+VAL_052,Display issue,"I'm having an issue with the {product_purchased}. Please assist.
+
+<b>(You may buy a product at an exchange)
+
+<b>(If both the seller and purchaser have the same name/email address or The issue I'm facing is intermittent. Sometimes it works fine, but other times it acts up unexpectedly.",Low,Billing inquiry
+VAL_053,Display issue,"My {product_purchased} is making strange noises and not functioning properly. I suspect there might be a hardware issue. Can you please help me with this? Or can you please do better?
+
+Thank you! I've noticed a peculiar error message popping up on my {product_purchased} screen. It says '{error_message}'. What does it mean?",Critical,Cancellation request
+VAL_054,Payment issue,"I'm having an issue with the {product_purchased}. Please assist. I've performed a factory reset on my {product_purchased}, hoping it would resolve the problem, but it didn't help.",Medium,Product inquiry
+VAL_055,Product setup,"I'm having an issue with the {product_purchased}. Please assist.
+
+
+{product_purchased_message}"" A question or feature request. This item will only be delivered to the seller.
+
+{product_p I've followed the troubleshooting steps mentioned in the user manual, but the issue persists.",Low,Product inquiry
+VAL_056,Payment issue,"I'm having an issue with the {product_purchased}. Please assist. Thanks for your support.
+
+
+What's New In This Kit?
+
+- A brand new kit is available in ""New and Expensive"" colors to save I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",Low,Billing inquiry
+VAL_057,Cancellation request,"I'm having an issue with the {product_purchased}. Please assist. I didn't put this one on my desk. I think it's something that was not there. I want a copy of the product back to my desk, and I've noticed a peculiar error message popping up on my {product_purchased} screen. It says '{error_message}'. What does it mean?",Critical,Billing inquiry
+VAL_058,Refund request,"I'm having an issue with the {product_purchased}. Please assist.
+
+Please assist. Can you explain the issue on the product page on your site?
+
+The only way that the request for documentation (https://v4 I'm unable to find the option to perform the desired action in the {product_purchased}. Could you please guide me through the steps?",High,Refund request
+VAL_059,Account access,"I'm having an issue with the {product_purchased}. Please assist.
+
+The error message is:
+
+The system cannot find its current product.
+
+Product sold in this format and its current version should be of equivalent or I've checked for any available software updates for my {product_purchased}, but there are none.",High,Cancellation request
+VAL_060,Data loss,I'm having an issue with the {product_purchased}. Please assist. (5 days after purchase. This is so we can fix it soon.) Thank you. (10 days after purchase. This is because we received the product by email I need assistance as soon as possible because it's affecting my work and productivity.,High,Refund request
+VAL_061,Display issue,"I'm unable to access my {product_purchased} account. It keeps displaying an 'Invalid Credentials' error, even though I'm using the correct login information. How can I regain access to my account?
+
+[...] I'm unable to find the option to perform the desired action in the {product_purchased}. Could you please guide me through the steps?",Medium,Cancellation request
+VAL_062,Network problem,"I'm having an issue with the {product_purchased}. Please assist. For more information, contact info@neon.ca.
+
+Vitality Note: This is not used in any online or written products. All the pictures I've already contacted customer support multiple times, but the issue remains unresolved.",Critical,Billing inquiry
+VAL_063,Installation support,"I'm having trouble connecting my {product_purchased} to my home Wi-Fi network. It doesn't detect any networks, although other devices are connecting fine. What can be done to resolve this issue? There are several ways to fix I've performed a factory reset on my {product_purchased}, hoping it would resolve the problem, but it didn't help.",Low,Technical issue
+VAL_064,Payment issue,"The {product_purchased} is unable to establish a stable internet connection. It keeps disconnecting intermittently. How can I troubleshoot this network problem? {Permanent connection failure occurs when one of its main ports is still being opened I've followed the troubleshooting steps mentioned in the user manual, but the issue persists.",High,Cancellation request
+VAL_065,Product recommendation,I'm having an issue with the {product_purchased}. Please assist. I've noticed a sudden decrease in battery life on my {product_purchased}. It used to last much longer.,Critical,Technical issue
+VAL_066,Data loss,"I've encountered a data loss issue with my {product_purchased}. All the files and documents seem to have disappeared. Can you guide me on how to retrieve them?
+
+I've encountered a data loss issue with my library. All I've noticed a peculiar error message popping up on my {product_purchased} screen. It says '{error_message}'. What does it mean?",Critical,Cancellation request
+VAL_067,Software bug,"I'm having an issue with the {product_purchased}. Please assist. I've checked for software updates, and my {product_purchased} is already running the latest version.",High,Refund request
+VAL_068,Display issue,I'm having an issue with the {product_purchased}. Please assist. I've noticed a sudden decrease in battery life on my {product_purchased}. It used to last much longer.,Low,Refund request
+VAL_069,Software bug,"I'm having an issue with the {product_purchased}. Please assist.
+
+Please fill out the required field.
+
+Please log in to rate this product in your rating system. It will NOT review this rating. The review will I've already contacted customer support multiple times, but the issue remains unresolved.",Low,Cancellation request
+VAL_070,Cancellation request,"I'm having an issue with the {product_purchased}. Please assist.
+
+If you are unsure if this information is correct please email information@shop.fitnessforbrows.com
+
+This is the only option you will I'm concerned about the security of my {product_purchased} and would like to ensure that my data is safe.",Critical,Refund request
+VAL_071,Account access,"I'm having an issue with the {product_purchased}. Please assist.
+
+# ############################################################################# ############################ # The product has not been sent to us and should not be shipped or sent to you. Please send I've already contacted customer support multiple times, but the issue remains unresolved.",Medium,Billing inquiry
+VAL_072,Display issue,"I'm having an issue with the {product_purchased}. Please assist. The issue I'm facing is intermittent. Sometimes it works fine, but other times it acts up unexpectedly.",High,Billing inquiry
+VAL_073,Account access,"I'm having an issue with the {product_purchased}. Please assist. I've performed a factory reset on my {product_purchased}, hoping it would resolve the problem, but it didn't help.",Critical,Technical issue
+VAL_074,Account access,"I'm having an issue with the {product_purchased}. Please assist. You will be notified when your inventory becomes available. Contact: http://www.haycott.com/contact/contact_us
+
+Pizza Hut Food I've noticed that the issue occurs consistently when I use a specific feature or application on my {product_purchased}.",Medium,Technical issue
+VAL_075,Product setup,"I'm having an issue with the {product_purchased}. Please assist.
+
+# We don't like that. We just can't.
+
+# This will lead to errors.
+
+# We will send you a URL that I've tried troubleshooting steps mentioned in the user manual, but the issue persists.",Critical,Cancellation request
+VAL_076,Installation support,"I'm having an issue with the {product_purchased}. Please assist.
+
+The list of issues is the same now. You can reach me on gmail at [a]finance.ny.gov.
+
+Gerald I need assistance as soon as possible because it's affecting my work and productivity.",Medium,Refund request
+VAL_077,Network problem,"I'm having an issue with the {product_purchased}. Please assist. I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",High,Cancellation request
+VAL_078,Product compatibility,"I've forgotten my password for my {product_purchased} account, and the password reset option is not working. How can I recover my account?
+
+How much do I have to pay for a gift to be sent to me? I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",High,Technical issue
+VAL_079,Product setup,"I'm facing issues logging into my {product_purchased} account. It says my account is locked. What should I do to unlock it? I have two options, all I need to do is open my Google account, open another account I'm not sure if this issue is specific to my device or if others have reported similar problems.",Low,Billing inquiry
+VAL_080,Product compatibility,"I'm facing issues logging into my {product_purchased} account. It says my account is locked. What should I do to unlock it?
+
+To unlock my account simply simply log in (or open the log in new tab): I've checked for any available software updates for my {product_purchased}, but there are none.",High,Technical issue
+VAL_081,Network problem,"I'm having an issue with the {product_purchased}. Please assist.
+
+#2 - The $10 voucher must not exceed $50.00, which is $3.85 worth.
+
+#3 - The $2 The issue I'm facing is intermittent. Sometimes it works fine, but other times it acts up unexpectedly.",Critical,Product inquiry
+VAL_082,Payment issue,"I'm having an issue with the {product_purchased}. Please assist. My order wasn't placed yet, I sent the wrong product, now I'm stuck. I'm unable to find the option to perform the desired action in the {product_purchased}. Could you please guide me through the steps?",Critical,Billing inquiry
+VAL_083,Battery life,"I'm having an issue with the {product_purchased}. Please assist. I have a question you'd like me to ask of your printer: If the order number is correct, please provide the correct number and address. I can't get I'm worried that the issue might be hardware-related and might require repair or replacement.",Medium,Product inquiry
+VAL_084,Installation support,"My {product_purchased} crashed, and I lost all the data stored on it. Is there any way to recover the lost data?
+
+[05:29] * Bdalt0s (~bfaldorf@c24 The issue I'm facing is intermittent. Sometimes it works fine, but other times it acts up unexpectedly.",High,Cancellation request
+VAL_085,Network problem,"I'm having an issue with the {product_purchased}. Please assist. As you know, this is not a good user experience. This might result in your subscription being cancelled, deleted and/or not being available for your account. Please I've noticed a peculiar error message popping up on my {product_purchased} screen. It says '{error_message}'. What does it mean?",Low,Billing inquiry
+VAL_086,Product setup,"I'm having an issue with the {product_purchased}. Please assist.
+
+Please help me fix the missing code. Please find it on the missing.cs file. Thank you!
+
+Thank you!
+
+Please get the I've noticed that the issue occurs consistently when I use a specific feature or application on my {product_purchased}.",High,Cancellation request
+VAL_087,Installation support,"I'm having trouble connecting my {product_purchased} to my home Wi-Fi network. It doesn't detect any networks, although other devices are connecting fine. What can be done to resolve this issue? After installing the app, you I've performed a factory reset on my {product_purchased}, hoping it would resolve the problem, but it didn't help.",Low,Technical issue
+VAL_088,Delivery problem,"I'm having an issue with the {product_purchased}. Please assist.
+
+
+This is a very hard and demanding task, requiring time, patience and knowledge of a specific area of the product.
+
+
+I am so proud to support I'm unable to find the option to perform the desired action in the {product_purchased}. Could you please guide me through the steps?",Medium,Cancellation request
+VAL_089,Product setup,My {product_purchased} is making strange noises and not functioning properly. I suspect there might be a hardware issue. Can you please help me with this? I've noticed a peculiar error message popping up on my {product_purchased} screen. It says '{error_message}'. What does it mean?,Critical,Technical issue
+VAL_090,Battery life,"My {product_purchased} crashed, and I lost all the data stored on it. Is there any way to recover the lost data?
+
+The answers to those questions lie somewhere at the bottom of the disk. This may not seem I'm concerned about the security of my {product_purchased} and would like to ensure that my data is safe.",Medium,Technical issue
+VAL_091,Payment issue,"I'm facing a problem with my {product_purchased}. The {product_purchased} is not turning on. It was working fine until yesterday, but now it doesn't respond. To fix it, add this line to your I've already contacted customer support multiple times, but the issue remains unresolved.",Medium,Technical issue
+VAL_092,Battery life,"I'm having an issue with the {product_purchased}. Please assist.
+
+Note: You can use the app's app-name to call other app owners.
+
+The app can also ask you for your password. I've checked for software updates, and my {product_purchased} is already running the latest version.",Critical,Refund request
+VAL_093,Refund request,"The {product_purchased} is unable to establish a stable internet connection. It keeps disconnecting intermittently. How can I troubleshoot this network problem? For now, all you have to do is enable your computer on your networkrog I've tried different settings and configurations on my {product_purchased}, but the issue persists.",Medium,Technical issue
+VAL_094,Refund request,"I'm facing a problem with my {product_purchased}. The {product_purchased} is not turning on. It was working fine until yesterday, but now it doesn't respond. I'm in the process of changing my policy I've noticed that the issue occurs consistently when I use a specific feature or application on my {product_purchased}.",Low,Cancellation request
+VAL_095,Software bug,"I'm having trouble connecting my {product_purchased} to my home Wi-Fi network. It doesn't detect any networks, although other devices are connecting fine. What can be done to resolve this issue? Simply take the wireless settings and I've tried clearing the cache and data for the {product_purchased} app, but the issue persists.",Low,Refund request
+VAL_096,Software bug,"I've noticed a software bug in the {product_purchased} app. It's causing data loss and unexpected errors. How can I resolve this issue? Simply download the data from the product.
+
+When using {product_paid} I've tried troubleshooting steps mentioned in the user manual, but the issue persists.",Critical,Billing inquiry
+VAL_097,Product recommendation,"I'm having an issue with the {product_purchased}. Please assist. I've followed the troubleshooting steps mentioned in the user manual, but the issue persists.",Medium,Refund request
+VAL_098,Peripheral compatibility,"My {product_purchased} is making strange noises and not functioning properly. I suspect there might be a hardware issue. Can you please help me with this? How are the buttons worked? Is there a way to disable this functionality? Thank I'm experiencing this issue on multiple devices of the same model, so it seems to be a widespread problem.",Low,Billing inquiry
+VAL_099,Installation support,"I'm unable to access my {product_purchased} account. It keeps displaying an 'Invalid Credentials' error, even though I'm using the correct login information. How can I regain access to my account?
+
+If your I've recently updated the firmware of my {product_purchased}, and the issue started happening afterward. Could it be related to the update?",High,Refund request

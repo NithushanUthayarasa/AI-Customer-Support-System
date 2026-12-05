@@ -1,0 +1,5 @@
+priority_class,train_count,train_pct,in_multi_record_groups,in_inconsistent_groups,inconsistency_rate_within_groups
+Low,147,24.46,60,52,0.8667
+Medium,152,25.29,51,47,0.9216
+High,157,26.12,50,44,0.88
+Critical,145,24.13,48,46,0.9583
