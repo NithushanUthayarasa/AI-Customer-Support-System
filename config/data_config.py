@@ -31,6 +31,69 @@ INTENT_AUDIT_OUTPUT_DATASET = PROCESSED_DATA_DIR / "customer_support_intent_labe
 INTENT_AUDIT_REVIEW_DATASET = PROCESSED_DATA_DIR / "intent_label_audit_review.csv"
 INTENT_AUDIT_REPORT_PATH = REPORTS_DIR / "intent_label_audit_report.md"
 
+# Task 2.2 — Sentiment Label Engineering Configuration
+SENTIMENT_INPUT_DATASET = INTENT_AUDIT_OUTPUT_DATASET
+SENTIMENT_OUTPUT_DATASET = PROCESSED_DATA_DIR / "customer_support_sentiment_labeled.csv"
+SENTIMENT_MANUAL_REVIEW_DATASET = PROCESSED_DATA_DIR / "sentiment_manual_review_sample.csv"
+SENTIMENT_REPORT_PATH = REPORTS_DIR / "sentiment_labeling_report.md"
+VALID_SENTIMENTS = ["Positive", "Neutral", "Negative"]
+VALID_SENTIMENT_CONFIDENCES = ["High", "Medium", "Low"]
+VALID_SENTIMENT_REASONS = [
+    "strong_negative",
+    "moderate_negative",
+    "positive_feedback",
+    "neutral_request",
+    "mixed_negative_dominant",
+    "mixed_positive_dominant",
+    "no_strong_polarity",
+    "conflicting_signals",
+    "insufficient_evidence",
+]
+
+# Task 2.2.1 — Sentiment Label Audit & Correction Configuration
+SENTIMENT_AUDIT_INPUT_DATASET = SENTIMENT_OUTPUT_DATASET
+SENTIMENT_AUDIT_OUTPUT_DATASET = PROCESSED_DATA_DIR / "customer_support_sentiment_labeled_v2.csv"
+SENTIMENT_AUDIT_REVIEW_DATASET = PROCESSED_DATA_DIR / "sentiment_label_audit_review.csv"
+SENTIMENT_AUDIT_REPORT_PATH = REPORTS_DIR / "sentiment_label_audit_report.md"
+
+# Task 2.3 — Final Label Validation & Quality Control
+LABEL_VALIDATION_REPORT_PATH = REPORTS_DIR / "label_validation_report.md"
+
+# Task 3.1 — Leakage-Safe Grouped ML Split Configuration
+ML_DATA_DIR = DATA_DIR / "ml"
+ML_TRAIN_PATH = ML_DATA_DIR / "train.csv"
+ML_VAL_PATH = ML_DATA_DIR / "validation.csv"
+ML_TEST_PATH = ML_DATA_DIR / "test.csv"
+ML_SPLIT_METADATA_PATH = ML_DATA_DIR / "split_metadata.json"
+ML_SPLIT_REPORT_PATH = REPORTS_DIR / "task_3_1_ml_split_report.md"
+NEAR_DUP_THRESHOLD = 0.85
+SPLIT_RATIOS = {"train": 0.70, "validation": 0.15, "test": 0.15}
+
+# Task 3.2 — Intent Model Training & Evaluation
+INTENT_MODEL_DIR = PROJECT_ROOT / "models" / "intent"
+INTENT_MODEL_PATH = INTENT_MODEL_DIR / "intent_model.joblib"
+INTENT_VECTORIZER_PATH = INTENT_MODEL_DIR / "intent_vectorizer.joblib"
+INTENT_METADATA_PATH = INTENT_MODEL_DIR / "intent_model_metadata.json"
+INTENT_REPORTS_DIR = REPORTS_DIR / "intent"
+INTENT_MODEL_REPORT_PATH = REPORTS_DIR / "task_3_2_intent_model_report.md"
+
+# Task 3.3 — Sentiment Model Training & Evaluation
+SENTIMENT_MODEL_DIR = PROJECT_ROOT / "models" / "sentiment"
+SENTIMENT_MODEL_PATH = SENTIMENT_MODEL_DIR / "sentiment_model.joblib"
+SENTIMENT_VECTORIZER_PATH = SENTIMENT_MODEL_DIR / "sentiment_vectorizer.joblib"
+SENTIMENT_METADATA_PATH = SENTIMENT_MODEL_DIR / "sentiment_model_metadata.json"
+SENTIMENT_REPORTS_DIR = REPORTS_DIR / "sentiment"
+SENTIMENT_MODEL_REPORT_PATH = REPORTS_DIR / "task_3_3_sentiment_model_report.md"
+
+# Task 3.4 — Priority Model Training & Evaluation
+VALID_PRIORITIES = ["Low", "Medium", "High", "Critical"]
+PRIORITY_MODEL_DIR = PROJECT_ROOT / "models" / "priority"
+PRIORITY_MODEL_PATH = PRIORITY_MODEL_DIR / "priority_model.joblib"
+PRIORITY_VECTORIZER_PATH = PRIORITY_MODEL_DIR / "priority_vectorizer.joblib"
+PRIORITY_METADATA_PATH = PRIORITY_MODEL_DIR / "priority_model_metadata.json"
+PRIORITY_REPORTS_DIR = REPORTS_DIR / "priority"
+PRIORITY_MODEL_REPORT_PATH = REPORTS_DIR / "task_3_4_priority_model_report.md"
+
 # Sampling Parameters
 RANDOM_STATE = 42
 SAMPLE_SIZE = 4000
