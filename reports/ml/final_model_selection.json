@@ -1,0 +1,153 @@
+{
+  "task": "Task 3.5 — Cross-Task Model Comparison & Final Model Selection",
+  "selection_policy": "Validation-only selection using predefined Macro F1 and task-specific secondary criteria; held-out test set used strictly for final unbiased evaluation.",
+  "random_state": 42,
+  "split_counts": {
+    "train": 2799,
+    "validation": 601,
+    "test": 600,
+    "total": 4000
+  },
+  "intent": {
+    "task_id": "Task 3.2",
+    "selected_experiment_id": "EXP_05",
+    "selected_model": "LogisticRegression",
+    "vectorizer": "Word TF-IDF",
+    "vectorizer_config": {
+      "analyzer": "word",
+      "ngram_range": [1, 2],
+      "sublinear_tf": true,
+      "min_df": 2,
+      "max_df": 0.95
+    },
+    "hyperparameters": {
+      "C": 4.0,
+      "class_weight": null,
+      "max_iter": 2000
+    },
+    "confidence_mechanism": "predict_proba (max_class_probability)",
+    "validation_metrics": {
+      "accuracy": 0.995,
+      "macro_precision": 0.9984,
+      "macro_recall": 0.9913,
+      "macro_f1": 0.9948,
+      "weighted_f1": 0.995
+    },
+    "test_metrics": {
+      "accuracy": 0.9967,
+      "macro_precision": 0.9944,
+      "macro_recall": 0.9968,
+      "macro_f1": 0.9955,
+      "weighted_f1": 0.9967
+    },
+    "role": "primary_classifier",
+    "readiness": "ready_with_monitoring",
+    "limitations": [
+      "Deterministic weak-supervision labels; metrics reflect policy reproduction rather than independent human ground truth.",
+      "Class imbalance across 5 intent classes (Technical 61.75%, General 5.60%)."
+    ],
+    "artifact_paths": {
+      "model": "models/intent/intent_model.joblib",
+      "vectorizer": "models/intent/intent_vectorizer.joblib",
+      "metadata": "models/intent/intent_model_metadata.json"
+    }
+  },
+  "sentiment": {
+    "task_id": "Task 3.3",
+    "selected_experiment_id": "EXP_40",
+    "selected_model": "LinearSVC",
+    "vectorizer": "Character TF-IDF",
+    "vectorizer_config": {
+      "analyzer": "char_wb",
+      "ngram_range": [3, 5],
+      "sublinear_tf": true,
+      "min_df": 3
+    },
+    "hyperparameters": {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "max_iter": 5000
+    },
+    "confidence_mechanism": "decision_function (decision_score; not a probability)",
+    "validation_metrics": {
+      "accuracy": 0.97,
+      "macro_precision": 0.9814,
+      "macro_recall": 0.7338,
+      "macro_f1": 0.7774,
+      "weighted_f1": 0.9651,
+      "positive_precision": 1.0,
+      "positive_recall": 0.2308,
+      "positive_f1": 0.375
+    },
+    "test_metrics": {
+      "accuracy": 0.9717,
+      "macro_precision": 0.9823,
+      "macro_recall": 0.7594,
+      "macro_f1": 0.8097,
+      "weighted_f1": 0.9679,
+      "positive_precision": 1.0,
+      "positive_recall": 0.3077,
+      "positive_f1": 0.4706
+    },
+    "role": "sentiment_classifier",
+    "readiness": "ready_with_escalation_and_monitoring",
+    "limitations": [
+      "Positive class has only 79 records overall (53 train, 13 validation, 13 test), causing limited Positive recall.",
+      "Deterministic weak-supervision labels; human validation remains pending.",
+      "CSAT was treated strictly as a post-outcome diagnostic (27.66% agreement on 188 rated test tickets) and never used as a feature."
+    ],
+    "artifact_paths": {
+      "model": "models/sentiment/sentiment_model.joblib",
+      "vectorizer": "models/sentiment/sentiment_vectorizer.joblib",
+      "metadata": "models/sentiment/sentiment_model_metadata.json"
+    }
+  },
+  "priority": {
+    "task_id": "Task 3.4",
+    "audit_task_id": "Task 3.4A",
+    "selected_experiment_id": "EXP_08",
+    "selected_model": "LogisticRegression",
+    "vectorizer": "Word TF-IDF",
+    "vectorizer_config": {
+      "analyzer": "word",
+      "ngram_range": [1, 2],
+      "sublinear_tf": true,
+      "min_df": 2,
+      "max_df": 0.95
+    },
+    "hyperparameters": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 2000
+    },
+    "confidence_mechanism": "predict_proba (max_class_probability)",
+    "validation_metrics": {
+      "accuracy": 0.2845,
+      "macro_precision": 0.2859,
+      "macro_recall": 0.2845,
+      "macro_f1": 0.2846,
+      "weighted_f1": 0.285
+    },
+    "test_metrics": {
+      "accuracy": 0.2717,
+      "macro_precision": 0.2697,
+      "macro_recall": 0.2707,
+      "macro_f1": 0.2686,
+      "weighted_f1": 0.2698,
+      "critical_recall": 0.255,
+      "high_recall": 0.2164
+    },
+    "role": "supporting_signal_only",
+    "readiness": "not_autonomous",
+    "limitations": [
+      "Near 4-class random-chance performance (~25%); text and audited structured intake features show negligible predictive signal (max MI = 0.0290 bits).",
+      "Task 3.4A confirmed 12/15 exact-duplicate and 37/45 near-duplicate validation groups carry conflicting Priority labels.",
+      "Operational priority must be determined by the downstream Decision Engine rather than this classifier alone."
+    ],
+    "artifact_paths": {
+      "model": "models/priority/priority_model.joblib",
+      "vectorizer": "models/priority/priority_vectorizer.joblib",
+      "metadata": "models/priority/priority_model_metadata.json"
+    }
+  }
+}
