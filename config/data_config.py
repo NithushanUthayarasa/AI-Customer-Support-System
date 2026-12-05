@@ -16,6 +16,7 @@ REPORTS_DIR = PROJECT_ROOT / "reports"
 # Output Files
 SAMPLED_OUTPUT_PATH = SAMPLED_DATA_DIR / "customer_support_4000_raw.csv"
 DATA_QUALITY_REPORT_PATH = REPORTS_DIR / "data_quality_report.md"
+EDA_REPORT_PATH = REPORTS_DIR / "eda_ml_problem_definition.md"
 
 # Sampling Parameters
 RANDOM_STATE = 42
