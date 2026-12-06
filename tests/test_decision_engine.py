@@ -295,3 +295,69 @@ def test_12_paraphrase_regression_cases() -> None:
     assert r8["routing_team"] == "Finance"
     assert r8["operational_priority"] == "High"
     assert r8["escalation_required"] is True
+
+
+def test_13_escalation_reason_type_semantics_contract() -> None:
+    """Task 4.4H: Verify explicit escalation_reason_type across all combinations."""
+    from src.decision.decision_schemas import (
+        ESCALATION_REASON_BUSINESS,
+        ESCALATION_REASON_ML_REVIEW,
+        ESCALATION_REASON_NONE,
+        derive_escalation_reason_type,
+    )
+
+    engine = DecisionEngine()
+
+    # 1. Business escalation (Billing duplicate charge + prolonged no response)
+    biz = engine.predict_and_decide(
+        "Double charge",
+        "I was charged twice for my subscription and nobody has responded for three days.",
+    )
+    assert biz["escalation_required"] is True
+    assert biz["escalation_reason_type"] == ESCALATION_REASON_BUSINESS
+    assert biz["routing_team"] == "Finance"
+    assert biz["operational_priority"] == "High"
+
+    # 2. Critical escalation (POS outage)
+    crit = engine.predict_and_decide(
+        "POS outage",
+        "Our POS system stopped working. We cannot process any customer payments.",
+    )
+    assert crit["escalation_required"] is True
+    assert crit["escalation_reason_type"] == ESCALATION_REASON_BUSINESS
+    assert crit["routing_team"] == "Technical Support"
+    assert crit["operational_priority"] == "Critical"
+
+    # 3. ML confidence review only (escalation_required=False, needs_review=True)
+    ml_rev = engine.decide(
+        {
+            "ticket_text": {"subject": "Question", "description": "Hello, quick question about my account."},
+            "ml_predictions": {
+                "intent": {"label": "Account", "confidence": 0.42},
+                "sentiment": {"label": "Neutral", "score": 0.9},
+                "priority": {"label": "Medium", "confidence": 0.35},
+            },
+        }
+    )
+    assert ml_rev["escalation_required"] is False
+    assert ml_rev["needs_review"] is True
+    assert ml_rev["escalation_level"] == "Human Review"
+    assert ml_rev["escalation_reason_type"] == ESCALATION_REASON_ML_REVIEW
+
+    # 4. No escalation (both False)
+    none_res = engine.decide(
+        {
+            "ticket_text": {"subject": "Info", "description": "General inquiry."},
+            "ml_predictions": {
+                "intent": {"label": "General", "confidence": 0.90},
+                "sentiment": {"label": "Neutral", "score": 1.0},
+                "priority": {"label": "Low", "confidence": 0.45},
+            },
+        }
+    )
+    assert none_res["escalation_required"] is False
+    assert none_res["needs_review"] is False
+    assert none_res["escalation_reason_type"] == ESCALATION_REASON_NONE
+
+    # 5. Both flags True -> prioritizes BUSINESS_ESCALATION
+    assert derive_escalation_reason_type(True, True) == ESCALATION_REASON_BUSINESS

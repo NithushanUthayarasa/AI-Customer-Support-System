@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -33,6 +33,7 @@ class DecisionResponse(BaseModel):
     escalation_required: bool
     escalation_level: str
     needs_review: bool
+    escalation_reason_type: Literal["BUSINESS_ESCALATION", "ML_CONFIDENCE_REVIEW", "NONE"]
     secondary_intents: list[str]
     recommended_action: list[str]
     decision_reason: list[str]

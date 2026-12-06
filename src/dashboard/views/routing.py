@@ -9,8 +9,10 @@ import pandas as pd
 import streamlit as st
 
 from src.dashboard.data_loaders import (
+    CANONICAL_ESCALATION_REASON_TYPES,
     CANONICAL_OPERATIONAL_PRIORITIES,
     CANONICAL_ROUTING_TEAMS,
+    ESCALATION_REASON_DISPLAY_LABELS,
     reindex_category_counts,
 )
 
@@ -35,6 +37,22 @@ def build_routing_chart_dfs(summary: dict[str, Any]) -> dict[str, pd.DataFrame]:
     }
 
 
+def build_escalation_breakdown_df(summary: dict[str, Any]) -> pd.DataFrame:
+    """Build canonical-ordered escalation reason breakdown with clear human-readable labels."""
+    counts = reindex_category_counts(
+        summary.get("escalation_reason_counts"), CANONICAL_ESCALATION_REASON_TYPES
+    )
+    rows = [
+        {
+            "Escalation Reason": ESCALATION_REASON_DISPLAY_LABELS.get(k, k),
+            "Reason Code": k,
+            "Count": v,
+        }
+        for k, v in counts.items()
+    ]
+    return pd.DataFrame(rows)
+
+
 def render_routing_tab(
     summary: dict[str, Any] | None,
     recent_tickets: list[dict[str, Any]] | None,
@@ -48,15 +66,20 @@ def render_routing_tab(
         st.warning(api_error_msg or "Routing telemetry is currently unavailable.")
     else:
         total = max(0, int(summary.get("total_tickets", 0)))
-        esc_count = int(summary.get("escalation_count", 0))
-        rev_count = int(summary.get("human_review_count", 0))
-        esc_rate = (esc_count / total * 100.0) if total > 0 else 0.0
+        biz_esc = int(summary.get("business_escalation_count", summary.get("escalation_count", 0)))
+        ml_rev_only = int(summary.get("ml_confidence_review_count", 0))
+        needs_rev_total = int(summary.get("human_review_count", 0))
+        esc_rate = (biz_esc / total * 100.0) if total > 0 else 0.0
 
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Total Tickets", total)
-        m2.metric("Escalated Tickets", esc_count)
-        m3.metric("Escalation Rate", f"{esc_rate:.1f}%")
-        m4.metric("Human Review Count", rev_count)
+        m2.metric("Business Escalations", f"{biz_esc} ({esc_rate:.1f}%)")
+        m3.metric("ML Confidence Reviews (Only)", ml_rev_only)
+        m4.metric("Total Needs-Review Flags", needs_rev_total)
+        st.caption(
+            "`Business Escalations` (`escalation_required=True`) and `Total Needs-Review Flags` "
+            "(`needs_review=True`) are independent signals and are not additive when both are true on a ticket."
+        )
 
         routing_dfs = build_routing_chart_dfs(summary)
         c1, c2 = st.columns(2)
@@ -66,6 +89,13 @@ def render_routing_tab(
         with c2:
             st.markdown("**Operational Priority Counts**")
             st.bar_chart(routing_dfs["operational_priority"].set_index("Operational Priority"))
+
+        st.markdown("**Escalation & Review Semantics Breakdown**")
+        st.dataframe(
+            build_escalation_breakdown_df(summary),
+            use_container_width=True,
+            hide_index=True,
+        )
 
         if recent_tickets:
             esc_levels = Counter(str(t.get("escalation_level", "Unknown")) for t in recent_tickets)

@@ -30,6 +30,7 @@ class AuditEvent:
     rag_status: str
     citation_document_ids: list[str]
     processing_latency_ms: float
+    escalation_reason_type: str = "NONE"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

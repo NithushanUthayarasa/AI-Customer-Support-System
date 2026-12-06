@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -21,6 +23,7 @@ class TicketHistoryRecord(BaseModel):
     escalation_required: bool
     escalation_level: str
     needs_review: bool
+    escalation_reason_type: Literal["BUSINESS_ESCALATION", "ML_CONFIDENCE_REVIEW", "NONE"]
     rag_status: str
     citation_document_ids: list[str]
     processing_latency_ms: float
@@ -39,6 +42,9 @@ class AnalyticsSummaryResponse(BaseModel):
     routing_team_counts: dict[str, int]
     escalation_count: int
     human_review_count: int
+    business_escalation_count: int
+    ml_confidence_review_count: int
+    escalation_reason_counts: dict[str, int]
     rag_status_counts: dict[str, int]
     citation_document_counts: dict[str, int]
     average_processing_latency_ms: float

@@ -35,6 +35,7 @@ def format_ticket_result(result: dict[str, Any]) -> dict[str, Any]:
             "escalation_required": dec.get("escalation_required"),
             "escalation_level": dec.get("escalation_level"),
             "needs_review": dec.get("needs_review"),
+            "escalation_reason_type": dec.get("escalation_reason_type"),
             "recommended_action": list(dec.get("recommended_action") or []),
             "decision_reason": list(dec.get("decision_reason") or []),
         },
@@ -119,7 +120,8 @@ def render_ticket_submit_tab(client: DashboardAPIClient) -> None:
         st.write(f"**Routing Team:** `{r['routing_team']}`")
         st.write(f"**Escalation Required:** `{r['escalation_required']}`")
         st.write(f"**Escalation Level:** `{r['escalation_level']}`")
-        st.write(f"**Human Review:** `{r['needs_review']}`")
+        st.write(f"**Human Review (`needs_review`):** `{r['needs_review']}`")
+        st.write(f"**Escalation Reason Type:** `{r.get('escalation_reason_type') or 'N/A'}`")
         if r["recommended_action"]:
             st.write("**Recommended Actions:** " + "; ".join(r["recommended_action"]))
 

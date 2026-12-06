@@ -14,6 +14,11 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from src.decision.decision_schemas import (
+    CANONICAL_ESCALATION_REASON_TYPES,
+    derive_escalation_reason_type,
+)
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 DEFAULT_HISTORY_DB_PATH = PROJECT_ROOT / "data" / "runtime" / "ticket_history.db"
 
@@ -45,6 +50,7 @@ CREATE TABLE IF NOT EXISTS ticket_outcomes (
     escalation_required INTEGER NOT NULL,
     escalation_level TEXT NOT NULL,
     needs_review INTEGER NOT NULL,
+    escalation_reason_type TEXT NOT NULL DEFAULT 'NONE',
     rag_status TEXT NOT NULL,
     citation_document_ids TEXT NOT NULL,
     processing_latency_ms REAL NOT NULL
@@ -93,6 +99,11 @@ class TicketHistoryStore:
                 conn.row_factory = sqlite3.Row
                 conn.execute("PRAGMA journal_mode=WAL;")
                 conn.execute(_CREATE_TABLE_SQL)
+                cols = {r[1] for r in conn.execute("PRAGMA table_info(ticket_outcomes)").fetchall()}
+                if "escalation_reason_type" not in cols:
+                    conn.execute(
+                        "ALTER TABLE ticket_outcomes ADD COLUMN escalation_reason_type TEXT NOT NULL DEFAULT 'NONE';"
+                    )
                 conn.execute(_CREATE_IDX_SQL)
                 conn.execute(_CREATE_CORR_IDX_SQL)
                 conn.commit()
@@ -133,6 +144,11 @@ class TicketHistoryStore:
                 if existing is not None:
                     return True
 
+                esc_req = bool(record["escalation_required"])
+                needs_rev = bool(record["needs_review"])
+                reason_type = str(record.get("escalation_reason_type") or "").strip() or derive_escalation_reason_type(
+                    esc_req, needs_rev
+                )
                 citations_json = json.dumps(list(record.get("citation_document_ids", [])))
                 conn.execute(
                     """
@@ -140,9 +156,9 @@ class TicketHistoryStore:
                         correlation_id, ticket_id, timestamp_utc,
                         intent_label, sentiment_label, priority_label,
                         operational_priority, routing_team,
-                        escalation_required, escalation_level, needs_review,
+                        escalation_required, escalation_level, needs_review, escalation_reason_type,
                         rag_status, citation_document_ids, processing_latency_ms
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         corr_id,
@@ -153,9 +169,10 @@ class TicketHistoryStore:
                         str(record["priority_label"]),
                         str(record["operational_priority"]),
                         str(record["routing_team"]),
-                        1 if record["escalation_required"] else 0,
+                        1 if esc_req else 0,
                         str(record["escalation_level"]),
-                        1 if record["needs_review"] else 0,
+                        1 if needs_rev else 0,
+                        reason_type,
                         str(record["rag_status"]),
                         citations_json,
                         float(record["processing_latency_ms"]),
@@ -179,7 +196,7 @@ class TicketHistoryStore:
                         correlation_id, ticket_id, timestamp_utc,
                         intent_label, sentiment_label, priority_label,
                         operational_priority, routing_team,
-                        escalation_required, escalation_level, needs_review,
+                        escalation_required, escalation_level, needs_review, escalation_reason_type,
                         rag_status, citation_document_ids, processing_latency_ms
                     FROM ticket_outcomes
                     ORDER BY id {order_sql}
@@ -195,6 +212,11 @@ class TicketHistoryStore:
 
         results: list[dict[str, Any]] = []
         for row in rows:
+            esc_req = bool(row["escalation_required"])
+            needs_rev = bool(row["needs_review"])
+            stored_reason = str(row["escalation_reason_type"] or "").strip()
+            derived_reason = derive_escalation_reason_type(esc_req, needs_rev)
+            reason_type = derived_reason if stored_reason in {"", "NONE"} and derived_reason != "NONE" else (stored_reason or derived_reason)
             results.append(
                 {
                     "correlation_id": row["correlation_id"],
@@ -205,9 +227,10 @@ class TicketHistoryStore:
                     "priority_label": row["priority_label"],
                     "operational_priority": row["operational_priority"],
                     "routing_team": row["routing_team"],
-                    "escalation_required": bool(row["escalation_required"]),
+                    "escalation_required": esc_req,
                     "escalation_level": row["escalation_level"],
-                    "needs_review": bool(row["needs_review"]),
+                    "needs_review": needs_rev,
+                    "escalation_reason_type": reason_type,
                     "rag_status": row["rag_status"],
                     "citation_document_ids": json.loads(row["citation_document_ids"]),
                     "processing_latency_ms": float(row["processing_latency_ms"]),
@@ -226,6 +249,8 @@ class TicketHistoryStore:
                         COUNT(*) AS total_tickets,
                         COALESCE(SUM(escalation_required), 0) AS escalation_count,
                         COALESCE(SUM(needs_review), 0) AS human_review_count,
+                        COALESCE(SUM(CASE WHEN escalation_required = 0 AND needs_review = 1 THEN 1 ELSE 0 END), 0) AS ml_confidence_review_count,
+                        COALESCE(SUM(CASE WHEN escalation_required = 0 AND needs_review = 0 THEN 1 ELSE 0 END), 0) AS no_escalation_count,
                         COALESCE(AVG(processing_latency_ms), 0.0) AS avg_latency_ms
                     FROM ticket_outcomes
                     """
@@ -259,6 +284,18 @@ class TicketHistoryStore:
             logger.exception("SQLite error while aggregating summary.")
             raise HistoryStoreUnavailableError("History store aggregation failed.") from exc
 
+        business_esc_count = int(agg_row["escalation_count"])
+        ml_rev_only_count = int(agg_row["ml_confidence_review_count"])
+        none_count = int(agg_row["no_escalation_count"])
+        escalation_reason_counts = _with_canonical_counts(
+            {
+                "BUSINESS_ESCALATION": business_esc_count,
+                "ML_CONFIDENCE_REVIEW": ml_rev_only_count,
+                "NONE": none_count,
+            },
+            CANONICAL_ESCALATION_REASON_TYPES,
+        )
+
         return {
             "total_tickets": int(agg_row["total_tickets"]),
             "intent_counts": intent_counts,
@@ -266,8 +303,11 @@ class TicketHistoryStore:
             "priority_counts": priority_counts,
             "operational_priority_counts": op_priority_counts,
             "routing_team_counts": routing_team_counts,
-            "escalation_count": int(agg_row["escalation_count"]),
+            "escalation_count": business_esc_count,
             "human_review_count": int(agg_row["human_review_count"]),
+            "business_escalation_count": business_esc_count,
+            "ml_confidence_review_count": ml_rev_only_count,
+            "escalation_reason_counts": escalation_reason_counts,
             "rag_status_counts": rag_status_counts,
             "citation_document_counts": citation_counts,
             "average_processing_latency_ms": round(float(agg_row["avg_latency_ms"]), 4),

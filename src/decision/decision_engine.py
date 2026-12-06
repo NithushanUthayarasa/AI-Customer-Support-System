@@ -32,6 +32,7 @@ from src.decision.decision_schemas import (
     PRIORITY_CONFIDENCE_THRESHOLD,
     SENTIMENT_CONFIDENCE_THRESHOLD,
     DecisionOutput,
+    derive_escalation_reason_type,
 )
 from src.ml.text_preprocessing import build_model_text
 
@@ -241,12 +242,15 @@ class DecisionEngine:
             escalation_level = "Human Review"
             actions.append("Route for Human Escalation / triage due to low ML confidence")
 
+        escalation_reason_type = derive_escalation_reason_type(escalation_required, needs_review)
+
         output = DecisionOutput(
             operational_priority=operational_priority,
             routing_team=routing_team,
             escalation_required=escalation_required,
             escalation_level=escalation_level,
             needs_review=needs_review,
+            escalation_reason_type=escalation_reason_type,
             secondary_intents=secondary_intents,
             recommended_action=actions,
             decision_reason=reasons,

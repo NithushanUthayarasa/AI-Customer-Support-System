@@ -18,6 +18,24 @@ INTENT_TO_TEAM: dict[str, str] = {
     "General": "Customer Support",
 }
 
+ESCALATION_REASON_BUSINESS = "BUSINESS_ESCALATION"
+ESCALATION_REASON_ML_REVIEW = "ML_CONFIDENCE_REVIEW"
+ESCALATION_REASON_NONE = "NONE"
+CANONICAL_ESCALATION_REASON_TYPES: tuple[str, ...] = (
+    ESCALATION_REASON_BUSINESS,
+    ESCALATION_REASON_ML_REVIEW,
+    ESCALATION_REASON_NONE,
+)
+
+
+def derive_escalation_reason_type(escalation_required: bool, needs_review: bool) -> str:
+    """Derive explicit escalation/review reason type, prioritizing business escalation."""
+    if escalation_required:
+        return ESCALATION_REASON_BUSINESS
+    if needs_review:
+        return ESCALATION_REASON_ML_REVIEW
+    return ESCALATION_REASON_NONE
+
 
 @dataclass
 class DecisionOutput:
@@ -28,6 +46,7 @@ class DecisionOutput:
     escalation_required: bool
     escalation_level: str
     needs_review: bool
+    escalation_reason_type: str = ESCALATION_REASON_NONE
     secondary_intents: list[str] = field(default_factory=list)
     recommended_action: list[str] = field(default_factory=list)
     decision_reason: list[str] = field(default_factory=list)

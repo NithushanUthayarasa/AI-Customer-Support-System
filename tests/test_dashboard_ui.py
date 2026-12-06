@@ -198,3 +198,39 @@ def test_05_dashboard_charts_and_tables_preserve_zero_count_canonical_categories
 
     ref_map = {r["Domain / Effective Intent"]: r["Assigned Routing Team"] for r in ROUTING_MAPPING_REFERENCE}
     assert ref_map["General"] == "Customer Support"
+
+
+def test_06_dashboard_separates_business_escalation_and_ml_review() -> None:
+    """Task 4.4H: Routing view breakdown separates Business Escalation, ML Confidence Review, and No Escalation."""
+    from src.dashboard.views.routing import build_escalation_breakdown_df
+
+    df = build_escalation_breakdown_df(
+        {"escalation_reason_counts": {"BUSINESS_ESCALATION": 5, "ML_CONFIDENCE_REVIEW": 2}}
+    )
+    assert list(df["Escalation Reason"]) == ["Business Escalation", "ML Confidence Review", "No Escalation"]
+    assert list(df["Reason Code"]) == ["BUSINESS_ESCALATION", "ML_CONFIDENCE_REVIEW", "NONE"]
+    assert list(df["Count"]) == [5, 2, 0]
+
+    # Empty / missing escalation_reason_counts still preserves all three canonical rows with 0
+    df_empty = build_escalation_breakdown_df({})
+    assert list(df_empty["Count"]) == [0, 0, 0]
+
+    # format_ticket_result surfaces escalation_reason_type
+    formatted = format_ticket_result(
+        {
+            "ticket_id": "T-9",
+            "correlation_id": "c-9",
+            "processing_latency_ms": 1.2,
+            "classification": {"intent": {"label": "Billing", "confidence": 0.9}, "sentiment": {"label": "Neutral", "score": 0.8}, "priority": {"label": "High", "confidence": 0.4, "supporting_only": True}},
+            "decision": {
+                "operational_priority": "High",
+                "routing_team": "Finance",
+                "escalation_required": True,
+                "escalation_level": "Human Review",
+                "needs_review": False,
+                "escalation_reason_type": "BUSINESS_ESCALATION",
+            },
+            "resolution": {"status": "ANSWERED", "response": "ok"},
+        }
+    )
+    assert formatted["routing"]["escalation_reason_type"] == "BUSINESS_ESCALATION"

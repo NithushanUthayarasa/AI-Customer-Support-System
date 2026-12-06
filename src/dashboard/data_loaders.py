@@ -25,6 +25,7 @@ ALLOWED_TICKET_FIELDS: tuple[str, ...] = (
     "escalation_required",
     "escalation_level",
     "needs_review",
+    "escalation_reason_type",
     "rag_status",
     "citation_document_ids",
     "processing_latency_ms",
@@ -41,6 +42,16 @@ CANONICAL_ROUTING_TEAMS: tuple[str, ...] = (
     "Service Operations",
     "Customer Support",
 )
+CANONICAL_ESCALATION_REASON_TYPES: tuple[str, ...] = (
+    "BUSINESS_ESCALATION",
+    "ML_CONFIDENCE_REVIEW",
+    "NONE",
+)
+ESCALATION_REASON_DISPLAY_LABELS: dict[str, str] = {
+    "BUSINESS_ESCALATION": "Business Escalation",
+    "ML_CONFIDENCE_REVIEW": "ML Confidence Review",
+    "NONE": "No Escalation",
+}
 
 
 def reindex_category_counts(counts: dict[str, int] | None, canonical: tuple[str, ...]) -> dict[str, int]:
@@ -83,6 +94,9 @@ def load_summary(client: DashboardAPIClient | None = None) -> dict[str, Any]:
         "routing_team_counts": dict(raw["routing_team_counts"]),
         "escalation_count": int(raw["escalation_count"]),
         "human_review_count": int(raw["human_review_count"]),
+        "business_escalation_count": int(raw.get("business_escalation_count", raw["escalation_count"])),
+        "ml_confidence_review_count": int(raw.get("ml_confidence_review_count", 0)),
+        "escalation_reason_counts": dict(raw.get("escalation_reason_counts", {})),
         "rag_status_counts": dict(raw["rag_status_counts"]),
         "citation_document_counts": dict(raw["citation_document_counts"]),
         "average_processing_latency_ms": float(raw["average_processing_latency_ms"]),

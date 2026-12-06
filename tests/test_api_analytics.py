@@ -282,3 +282,82 @@ def test_08_analytics_summary_canonical_zero_counts_and_general_routing(tmp_path
         assert after["routing_team_counts"]["Finance"] == 0
         assert after["intent_counts"]["General"] == 1
         assert after["intent_counts"]["Billing"] == 0
+
+
+def test_09_escalation_reason_type_api_consistency_and_legacy_db_migration(tmp_path: Path) -> None:
+    """Task 4.4H: /decision, /tickets/process, /analytics, and legacy SQLite migration stay consistent."""
+    legacy_db = tmp_path / "legacy_history.db"
+    conn = sqlite3.connect(str(legacy_db))
+    conn.execute(
+        """
+        CREATE TABLE ticket_outcomes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            correlation_id TEXT NOT NULL,
+            ticket_id TEXT,
+            timestamp_utc TEXT NOT NULL,
+            intent_label TEXT NOT NULL,
+            sentiment_label TEXT NOT NULL,
+            priority_label TEXT NOT NULL,
+            operational_priority TEXT NOT NULL,
+            routing_team TEXT NOT NULL,
+            escalation_required INTEGER NOT NULL,
+            escalation_level TEXT NOT NULL,
+            needs_review INTEGER NOT NULL,
+            rag_status TEXT NOT NULL,
+            citation_document_ids TEXT NOT NULL,
+            processing_latency_ms REAL NOT NULL
+        );
+        """
+    )
+    # Seed legacy rows without escalation_reason_type column
+    conn.execute(
+        """
+        INSERT INTO ticket_outcomes (
+            correlation_id, ticket_id, timestamp_utc, intent_label, sentiment_label, priority_label,
+            operational_priority, routing_team, escalation_required, escalation_level, needs_review,
+            rag_status, citation_document_ids, processing_latency_ms
+        ) VALUES ('leg-biz', 'T-1', '2026-12-06T00:00:00Z', 'Billing', 'Negative', 'High', 'High', 'Finance', 1, 'Human Review', 0, 'ANSWERED', '[]', 2.0)
+        """
+    )
+    conn.execute(
+        """
+        INSERT INTO ticket_outcomes (
+            correlation_id, ticket_id, timestamp_utc, intent_label, sentiment_label, priority_label,
+            operational_priority, routing_team, escalation_required, escalation_level, needs_review,
+            rag_status, citation_document_ids, processing_latency_ms
+        ) VALUES ('leg-ml', 'T-2', '2026-12-06T00:00:00Z', 'Account', 'Neutral', 'Medium', 'Medium', 'Account Support', 0, 'Human Review', 1, 'ABSTAINED', '[]', 2.0)
+        """
+    )
+    conn.commit()
+    conn.close()
+
+    app = create_app(history_db_path=legacy_db)
+    with TestClient(app) as client:
+        # Legacy rows remain preserved and get derived escalation_reason_type
+        hist = client.get("/api/v1/analytics/tickets?limit=10").json()["tickets"]
+        by_id = {t["correlation_id"]: t for t in hist}
+        assert by_id["leg-biz"]["escalation_reason_type"] == "BUSINESS_ESCALATION"
+        assert by_id["leg-ml"]["escalation_reason_type"] == "ML_CONFIDENCE_REVIEW"
+
+        # /decision and /tickets/process agree on escalation semantics
+        payload = {
+            "subject": "Double charge",
+            "description": "I was charged twice for my subscription and nobody has responded for three days.",
+        }
+        dec_resp = client.post("/api/v1/decision", json=payload)
+        proc_resp = client.post("/api/v1/tickets/process", json=payload)
+        assert dec_resp.status_code == 200 and proc_resp.status_code == 200
+        d1 = dec_resp.json()
+        d2 = proc_resp.json()["decision"]
+        for field in ("escalation_required", "escalation_level", "needs_review", "escalation_reason_type"):
+            assert d1[field] == d2[field]
+        assert d1["escalation_reason_type"] == "BUSINESS_ESCALATION"
+
+        summary = client.get("/api/v1/analytics/summary").json()
+        assert summary["business_escalation_count"] == 2
+        assert summary["ml_confidence_review_count"] == 1
+        assert summary["escalation_reason_counts"] == {
+            "BUSINESS_ESCALATION": 2,
+            "ML_CONFIDENCE_REVIEW": 1,
+            "NONE": 0,
+        }

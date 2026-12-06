@@ -22,6 +22,7 @@ EXPECTED_DECISION_KEYS = {
     "escalation_required",
     "escalation_level",
     "needs_review",
+    "escalation_reason_type",
     "secondary_intents",
     "recommended_action",
     "decision_reason",

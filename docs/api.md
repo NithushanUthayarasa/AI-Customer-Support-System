@@ -79,8 +79,12 @@ Returns `200 OK` when `app_ready`, `ml_ready`, and `rag_ready` are all `true`, o
 
 ### `POST /api/v1/decision`
 **Request:** Same `subject` / `description` schema (`DecisionRequest`).
-**Response (`DecisionResponse`):** Returns all `DecisionOutput` fields (`operational_priority`, `routing_team`, `escalation_required`, `escalation_level`, `needs_review`, `secondary_intents`, `recommended_action`, `decision_reason`, `decision_source`, `ml_supporting_summary`).
+**Response (`DecisionResponse`):** Returns all `DecisionOutput` fields (`operational_priority`, `routing_team`, `escalation_required`, `escalation_level`, `needs_review`, `escalation_reason_type`, `secondary_intents`, `recommended_action`, `decision_reason`, `decision_source`, `ml_supporting_summary`).
 - **Operational Routing & Escalation:** Deterministic business rules (e.g., `critical_outage` -> `Critical` / `Immediate Human Escalation` / `Technical Support`; `financial_risk` -> `High` / `Human Review` / `Finance`) take precedence over ML predictions.
+- **Escalation & Review Semantics:**
+  - `escalation_required`: Business-rule escalation indicator (`True` for critical outage, financial risk, or prolonged unresolved issues).
+  - `needs_review`: ML confidence review indicator (`True` when ML intent confidence `< 0.55` and no deterministic domain rule matched).
+  - `escalation_reason_type`: Explicit interpretation of the escalation/review state (`BUSINESS_ESCALATION` when `escalation_required=True`, `ML_CONFIDENCE_REVIEW` when `escalation_required=False` and `needs_review=True`, or `NONE` when both are `False`). Note that `ML_CONFIDENCE_REVIEW != BUSINESS_ESCALATION` unless both conditions are independently true (in which case `escalation_reason_type` prioritizes `BUSINESS_ESCALATION` while preserving both booleans).
 
 ### `POST /api/v1/resolve`
 **Request:**

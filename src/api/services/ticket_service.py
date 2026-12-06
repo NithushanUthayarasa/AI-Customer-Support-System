@@ -83,6 +83,7 @@ class TicketService:
             escalation_required=bool(decision["escalation_required"]),
             escalation_level=decision["escalation_level"],
             needs_review=bool(decision["needs_review"]),
+            escalation_reason_type=str(decision["escalation_reason_type"]),
             rag_status=resolution["status"],
             citation_document_ids=list(resolution["used_document_ids"]),
             processing_latency_ms=total_ms,
