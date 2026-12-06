@@ -9,8 +9,16 @@ from src.api.schemas.classification import (
 )
 from src.api.schemas.common import ErrorResponse, HealthResponse
 from src.api.schemas.decision import DecisionRequest, DecisionResponse
+from src.api.schemas.rag import (
+    CitationSchema,
+    ResolveRequest,
+    ResolveResponse,
+    RetrievedDocumentSchema,
+    SupportedClaimSchema,
+)
 
 __all__ = [
+    "CitationSchema",
     "ClassifyRequest",
     "ClassifyResponse",
     "DecisionRequest",
@@ -19,5 +27,9 @@ __all__ = [
     "HealthResponse",
     "IntentPrediction",
     "PriorityPrediction",
+    "ResolveRequest",
+    "ResolveResponse",
+    "RetrievedDocumentSchema",
     "SentimentPrediction",
+    "SupportedClaimSchema",
 ]

@@ -6,6 +6,7 @@ from fastapi import Depends, Request
 
 from src.api.services.decision_service import DecisionService
 from src.api.services.model_registry import ModelRegistry, ServiceNotReadyError
+from src.api.services.rag_service import RAGService
 from src.decision.decision_engine import DecisionEngine
 from src.rag.pipeline import RAGPipeline
 
@@ -39,3 +40,10 @@ def get_decision_service(
 ) -> DecisionService:
     """Provide DecisionService backed by the initialized DecisionEngine."""
     return DecisionService(decision_engine=engine)
+
+
+def get_rag_service(
+    pipeline: RAGPipeline = Depends(get_rag_pipeline),
+) -> RAGService:
+    """Provide RAGService backed by the initialized RAGPipeline."""
+    return RAGService(rag_pipeline=pipeline)
