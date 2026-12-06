@@ -1,0 +1,70 @@
+"""FastAPI application entry point and lifespan configuration (Task 4.3B)."""
+
+from __future__ import annotations
+
+import logging
+from contextlib import asynccontextmanager
+from typing import AsyncIterator
+
+from fastapi import FastAPI, Request, status
+from fastapi.responses import JSONResponse
+
+from src.api.config import APISettings, DEFAULT_SETTINGS
+from src.api.routes.health import router as health_router
+from src.api.schemas.common import ErrorResponse
+from src.api.services.model_registry import ModelRegistry, ServiceNotReadyError
+
+logger = logging.getLogger(__name__)
+
+
+def create_app(
+    settings: APISettings = DEFAULT_SETTINGS,
+    registry: ModelRegistry | None = None,
+) -> FastAPI:
+    """Create and configure the FastAPI application with lifespan initialization."""
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        active_registry = registry or ModelRegistry(settings=settings)
+        active_registry.initialize()
+        application.state.registry = active_registry
+        yield
+
+    application = FastAPI(
+        title=settings.app_title,
+        version=settings.app_version,
+        lifespan=lifespan,
+    )
+
+    @application.exception_handler(ServiceNotReadyError)
+    async def service_not_ready_handler(
+        request: Request,
+        exc: ServiceNotReadyError,
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content=ErrorResponse(
+                error="service_unavailable",
+                detail="Required service subsystem is not ready.",
+            ).model_dump(),
+        )
+
+    @application.exception_handler(Exception)
+    async def unhandled_exception_handler(
+        request: Request,
+        exc: Exception,
+    ) -> JSONResponse:
+        logger.exception("Unhandled exception while processing request.")
+        return JSONResponse(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            content=ErrorResponse(
+                error="internal_server_error",
+                detail="An unexpected error occurred.",
+            ).model_dump(),
+        )
+
+    application.include_router(health_router)
+    return application
+
+
+app = create_app()

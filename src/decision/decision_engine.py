@@ -56,6 +56,15 @@ class DecisionEngine:
         self._prio_model: Any = None
         self._prio_vec: Any = None
 
+    @property
+    def is_ready(self) -> bool:
+        """Return whether frozen ML model and vectorizer artifacts are loaded."""
+        return bool(self._models_loaded)
+
+    def load_models(self) -> None:
+        """Public idempotent initialization for frozen ML model artifacts."""
+        self._load_frozen_models()
+
     def _load_frozen_models(self) -> None:
         """Lazily load frozen Task 3.2-3.4 joblib artifacts (read-only)."""
         if self._models_loaded:
