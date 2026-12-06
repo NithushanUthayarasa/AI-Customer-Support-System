@@ -49,18 +49,37 @@ class RAGPipeline:
 
     def __init__(
         self,
-        retriever: TFIDFRetriever | None = None,
+        retriever: Any | None = None,
         assessor: EvidenceAssessor | None = None,
         generator: GroundedGenerator | None = None,
         kb_path: Path = DEFAULT_KB_PATH,
         top_k: int = 5,
         thresholds: EvidenceThresholds | None = None,
+        retrieval_backend: str = "tfidf",
+        semantic_model_name: str | None = None,
     ) -> None:
         if top_k < 2:
             raise ValueError(f"top_k must be >= 2, got {top_k}")
+        if retrieval_backend not in {"tfidf", "semantic"}:
+            raise ValueError(
+                f"Unsupported retrieval_backend '{retrieval_backend}'. Expected 'tfidf' or 'semantic'."
+            )
         self.kb_path = Path(kb_path)
         self.top_k = top_k
-        self.retriever = retriever or TFIDFRetriever(self.kb_path)
+        self.retrieval_backend = retrieval_backend
+
+        if retriever is not None:
+            self.retriever = retriever
+        elif retrieval_backend == "semantic":
+            from src.rag.semantic_retriever import DEFAULT_SEMANTIC_MODEL, SemanticRetriever
+
+            self.retriever = SemanticRetriever(
+                kb_path=self.kb_path,
+                model_name=semantic_model_name or DEFAULT_SEMANTIC_MODEL,
+            )
+        else:
+            self.retriever = TFIDFRetriever(self.kb_path)
+
         self.assessor = assessor or EvidenceAssessor(
             self.retriever,
             thresholds=thresholds,
