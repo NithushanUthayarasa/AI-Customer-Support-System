@@ -1,0 +1,30 @@
+{
+  "task": "4.2E",
+  "evaluation_type": "grounded_generation",
+  "source_report": "reports/rag/final_rag_system_evaluation_report.md",
+  "split": "test",
+  "sample_count": 36,
+  "metrics": {
+    "answerable_response_rate": 0.8333,
+    "correct_abstention_rate": 0.8889,
+    "incorrect_answer_rate": 0.1111,
+    "incorrect_abstention_rate": 0.1667,
+    "required_fact_coverage": 0.8056,
+    "grounded_response_rate": 1.0,
+    "supported_claim_rate": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "citation_validity_rate": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.8333,
+    "citation_f1": 0.9091,
+    "human_escalation_recall": 0.25
+  },
+  "evidence_held_out": {
+    "task": "4.2D",
+    "split": "test",
+    "test_count": 40,
+    "accuracy": 0.825,
+    "false_answer_rate": 0.2174,
+    "false_abstention_rate": 0.1176
+  }
+}
