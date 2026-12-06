@@ -8,13 +8,31 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+from src.dashboard.data_loaders import (
+    CANONICAL_OPERATIONAL_PRIORITIES,
+    CANONICAL_ROUTING_TEAMS,
+    reindex_category_counts,
+)
+
 ROUTING_MAPPING_REFERENCE = [
     {"Domain / Effective Intent": "Billing", "Assigned Routing Team": "Finance"},
     {"Domain / Effective Intent": "Technical", "Assigned Routing Team": "Technical Support"},
     {"Domain / Effective Intent": "Account", "Assigned Routing Team": "Account Support"},
     {"Domain / Effective Intent": "Service", "Assigned Routing Team": "Service Operations"},
-    {"Domain / Effective Intent": "General", "Assigned Routing Team": "General Support"},
+    {"Domain / Effective Intent": "General", "Assigned Routing Team": "Customer Support"},
 ]
+
+
+def build_routing_chart_dfs(summary: dict[str, Any]) -> dict[str, pd.DataFrame]:
+    """Build canonical-ordered routing and operational priority DataFrames preserving zero counts."""
+    rt_counts = reindex_category_counts(summary.get("routing_team_counts"), CANONICAL_ROUTING_TEAMS)
+    op_counts = reindex_category_counts(
+        summary.get("operational_priority_counts"), CANONICAL_OPERATIONAL_PRIORITIES
+    )
+    return {
+        "routing_team": pd.DataFrame(list(rt_counts.items()), columns=["Team", "Count"]),
+        "operational_priority": pd.DataFrame(list(op_counts.items()), columns=["Operational Priority", "Count"]),
+    }
 
 
 def render_routing_tab(
@@ -40,21 +58,14 @@ def render_routing_tab(
         m3.metric("Escalation Rate", f"{esc_rate:.1f}%")
         m4.metric("Human Review Count", rev_count)
 
+        routing_dfs = build_routing_chart_dfs(summary)
         c1, c2 = st.columns(2)
         with c1:
             st.markdown("**Routing Team Counts**")
-            rt_items = sorted(summary.get("routing_team_counts", {}).items())
-            if rt_items:
-                st.bar_chart(pd.DataFrame(rt_items, columns=["Team", "Count"]).set_index("Team"))
-            else:
-                st.info("No routing data yet.")
+            st.bar_chart(routing_dfs["routing_team"].set_index("Team"))
         with c2:
             st.markdown("**Operational Priority Counts**")
-            op_items = sorted(summary.get("operational_priority_counts", {}).items())
-            if op_items:
-                st.bar_chart(pd.DataFrame(op_items, columns=["Operational Priority", "Count"]).set_index("Operational Priority"))
-            else:
-                st.info("No operational priority data yet.")
+            st.bar_chart(routing_dfs["operational_priority"].set_index("Operational Priority"))
 
         if recent_tickets:
             esc_levels = Counter(str(t.get("escalation_level", "Unknown")) for t in recent_tickets)

@@ -15,7 +15,7 @@ INTENT_TO_TEAM: dict[str, str] = {
     "Technical": "Technical Support",
     "Account": "Account Support",
     "Service": "Service Operations",
-    "General": "General Support",
+    "General": "Customer Support",
 }
 
 

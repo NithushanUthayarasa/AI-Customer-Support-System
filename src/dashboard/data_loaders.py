@@ -30,6 +30,28 @@ ALLOWED_TICKET_FIELDS: tuple[str, ...] = (
     "processing_latency_ms",
 )
 
+CANONICAL_INTENTS: tuple[str, ...] = ("Billing", "Technical", "Account", "Service", "General")
+CANONICAL_SENTIMENTS: tuple[str, ...] = ("Positive", "Neutral", "Negative")
+CANONICAL_PRIORITIES: tuple[str, ...] = ("Low", "Medium", "High", "Critical")
+CANONICAL_OPERATIONAL_PRIORITIES: tuple[str, ...] = ("Low", "Medium", "High", "Critical")
+CANONICAL_ROUTING_TEAMS: tuple[str, ...] = (
+    "Finance",
+    "Technical Support",
+    "Account Support",
+    "Service Operations",
+    "Customer Support",
+)
+
+
+def reindex_category_counts(counts: dict[str, int] | None, canonical: tuple[str, ...]) -> dict[str, int]:
+    """Defensively ensure all canonical categories exist with integer counts (0 when absent)."""
+    src = counts or {}
+    result = {key: int(src.get(key, 0)) for key in canonical}
+    for key, val in src.items():
+        if key not in result:
+            result[key] = int(val)
+    return result
+
 
 class OfflineMetricsError(RuntimeError):
     """Raised when an offline evaluation artifact is missing or malformed."""

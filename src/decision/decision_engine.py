@@ -171,7 +171,7 @@ class DecisionEngine:
             reasons.extend(general_info_hits)
 
         secondary_intents = detect_secondary_intents(norm_text, effective_intent)
-        routing_team = INTENT_TO_TEAM.get(effective_intent, "General Support")
+        routing_team = INTENT_TO_TEAM.get(effective_intent, "Customer Support")
         reasons.append(f"Effective Intent: {effective_intent} (ML={intent_label}, conf={intent_conf:.2f})")
 
         # Confidence / ambiguity check (only flags needs_review when no high-priority deterministic rule resolved domain)

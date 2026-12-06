@@ -143,3 +143,58 @@ def test_04_no_sqlite_or_ml_rag_imports_in_dashboard_code() -> None:
         content = py_file.read_text(encoding="utf-8")
         for token in forbidden_tokens:
             assert token not in content, f"Forbidden '{token}' found in {py_file}"
+
+
+def test_05_dashboard_charts_and_tables_preserve_zero_count_canonical_categories() -> None:
+    """Chart and table builders must retain zero-count canonical categories (General, Positive, Low, Customer Support)."""
+    from src.dashboard.views.classification import build_classification_count_tables
+    from src.dashboard.views.overview import _dict_to_chart_df
+    from src.dashboard.views.routing import ROUTING_MAPPING_REFERENCE, build_routing_chart_dfs
+    from src.dashboard.data_loaders import (
+        CANONICAL_INTENTS,
+        CANONICAL_PRIORITIES,
+        CANONICAL_ROUTING_TEAMS,
+        CANONICAL_SENTIMENTS,
+    )
+
+    partial_summary = {
+        "intent_counts": {"Billing": 14, "Technical": 62, "Account": 12, "Service": 7},
+        "sentiment_counts": {"Neutral": 79, "Negative": 16},
+        "priority_counts": {"Critical": 29, "High": 32, "Medium": 22, "Low": 12},
+        "operational_priority_counts": {"Critical": 10, "High": 34, "Medium": 51},
+        "routing_team_counts": {"Finance": 36, "Technical Support": 40, "Account Support": 12, "Service Operations": 7},
+    }
+
+    df_int = _dict_to_chart_df(partial_summary["intent_counts"], "Intent", CANONICAL_INTENTS)
+    assert list(df_int["Intent"]) == ["Billing", "Technical", "Account", "Service", "General"]
+    assert int(df_int.loc[df_int["Intent"] == "General", "count"].iloc[0]) == 0
+
+    df_sent = _dict_to_chart_df(partial_summary["sentiment_counts"], "Sentiment", CANONICAL_SENTIMENTS)
+    assert list(df_sent["Sentiment"]) == ["Positive", "Neutral", "Negative"]
+    assert int(df_sent.loc[df_sent["Sentiment"] == "Positive", "count"].iloc[0]) == 0
+
+    df_prio = _dict_to_chart_df(partial_summary["priority_counts"], "Priority", CANONICAL_PRIORITIES)
+    assert list(df_prio["Priority"]) == ["Low", "Medium", "High", "Critical"]
+
+    df_team = _dict_to_chart_df(partial_summary["routing_team_counts"], "Routing Team", CANONICAL_ROUTING_TEAMS)
+    assert list(df_team["Routing Team"]) == [
+        "Finance",
+        "Technical Support",
+        "Account Support",
+        "Service Operations",
+        "Customer Support",
+    ]
+    assert int(df_team.loc[df_team["Routing Team"] == "Customer Support", "count"].iloc[0]) == 0
+
+    cls_tables = build_classification_count_tables(partial_summary)
+    assert list(cls_tables["intent"]["Intent"]) == ["Billing", "Technical", "Account", "Service", "General"]
+    assert list(cls_tables["sentiment"]["Sentiment"]) == ["Positive", "Neutral", "Negative"]
+
+    rt_dfs = build_routing_chart_dfs(partial_summary)
+    assert list(rt_dfs["routing_team"]["Team"])[-1] == "Customer Support"
+    assert int(rt_dfs["routing_team"].loc[rt_dfs["routing_team"]["Team"] == "Customer Support", "Count"].iloc[0]) == 0
+    assert list(rt_dfs["operational_priority"]["Operational Priority"]) == ["Low", "Medium", "High", "Critical"]
+    assert int(rt_dfs["operational_priority"].loc[rt_dfs["operational_priority"]["Operational Priority"] == "Low", "Count"].iloc[0]) == 0
+
+    ref_map = {r["Domain / Effective Intent"]: r["Assigned Routing Team"] for r in ROUTING_MAPPING_REFERENCE}
+    assert ref_map["General"] == "Customer Support"

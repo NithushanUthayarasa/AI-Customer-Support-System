@@ -10,11 +10,24 @@ import json
 import logging
 import sqlite3
 import threading
+import uuid
 from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 DEFAULT_HISTORY_DB_PATH = PROJECT_ROOT / "data" / "runtime" / "ticket_history.db"
+
+CANONICAL_INTENTS: tuple[str, ...] = ("Billing", "Technical", "Account", "Service", "General")
+CANONICAL_SENTIMENTS: tuple[str, ...] = ("Positive", "Neutral", "Negative")
+CANONICAL_PRIORITIES: tuple[str, ...] = ("Low", "Medium", "High", "Critical")
+CANONICAL_OPERATIONAL_PRIORITIES: tuple[str, ...] = ("Low", "Medium", "High", "Critical")
+CANONICAL_ROUTING_TEAMS: tuple[str, ...] = (
+    "Finance",
+    "Technical Support",
+    "Account Support",
+    "Service Operations",
+    "Customer Support",
+)
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +55,19 @@ _CREATE_IDX_SQL = """
 CREATE INDEX IF NOT EXISTS idx_ticket_outcomes_id_desc ON ticket_outcomes (id DESC);
 """
 
+_CREATE_CORR_IDX_SQL = """
+CREATE INDEX IF NOT EXISTS idx_ticket_outcomes_correlation_id ON ticket_outcomes (correlation_id);
+"""
+
+
+def _with_canonical_counts(observed: dict[str, int], canonical: tuple[str, ...]) -> dict[str, int]:
+    """Ensure all canonical categories are present with 0 when absent, preserving any extra keys."""
+    result = {key: int(observed.get(key, 0)) for key in canonical}
+    for key, val in observed.items():
+        if key not in result:
+            result[key] = int(val)
+    return result
+
 
 class HistoryStoreUnavailableError(RuntimeError):
     """Raised when the SQLite ticket history store is unavailable or corrupted."""
@@ -68,6 +94,7 @@ class TicketHistoryStore:
                 conn.execute("PRAGMA journal_mode=WAL;")
                 conn.execute(_CREATE_TABLE_SQL)
                 conn.execute(_CREATE_IDX_SQL)
+                conn.execute(_CREATE_CORR_IDX_SQL)
                 conn.commit()
                 self._conn = conn
                 self.is_ready = True
@@ -94,10 +121,18 @@ class TicketHistoryStore:
         return self._conn
 
     def insert_outcome(self, record: dict[str, Any]) -> bool:
-        """Persist one PII-free ticket outcome. Returns False safely on error."""
+        """Persist one PII-free ticket outcome idempotently by correlation_id."""
         try:
             with self._lock:
                 conn = self._require_conn()
+                corr_id = str(record.get("correlation_id") or "").strip() or str(uuid.uuid4())
+                existing = conn.execute(
+                    "SELECT 1 FROM ticket_outcomes WHERE correlation_id = ? LIMIT 1",
+                    (corr_id,),
+                ).fetchone()
+                if existing is not None:
+                    return True
+
                 citations_json = json.dumps(list(record.get("citation_document_ids", [])))
                 conn.execute(
                     """
@@ -110,7 +145,7 @@ class TicketHistoryStore:
                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
-                        str(record["correlation_id"]),
+                        corr_id,
                         record.get("ticket_id"),
                         str(record["timestamp_utc"]),
                         str(record["intent_label"]),
@@ -202,11 +237,15 @@ class TicketHistoryStore:
                     ).fetchall()
                     return {str(r["k"]): int(r["c"]) for r in q_rows}
 
-                intent_counts = _group_counts("intent_label")
-                sentiment_counts = _group_counts("sentiment_label")
-                priority_counts = _group_counts("priority_label")
-                op_priority_counts = _group_counts("operational_priority")
-                routing_team_counts = _group_counts("routing_team")
+                intent_counts = _with_canonical_counts(_group_counts("intent_label"), CANONICAL_INTENTS)
+                sentiment_counts = _with_canonical_counts(_group_counts("sentiment_label"), CANONICAL_SENTIMENTS)
+                priority_counts = _with_canonical_counts(_group_counts("priority_label"), CANONICAL_PRIORITIES)
+                op_priority_counts = _with_canonical_counts(
+                    _group_counts("operational_priority"), CANONICAL_OPERATIONAL_PRIORITIES
+                )
+                routing_team_counts = _with_canonical_counts(
+                    _group_counts("routing_team"), CANONICAL_ROUTING_TEAMS
+                )
                 rag_status_counts = _group_counts("rag_status")
 
                 cit_rows = conn.execute("SELECT citation_document_ids FROM ticket_outcomes").fetchall()

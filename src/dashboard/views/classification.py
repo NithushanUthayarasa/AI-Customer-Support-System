@@ -7,6 +7,25 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+from src.dashboard.data_loaders import (
+    CANONICAL_INTENTS,
+    CANONICAL_PRIORITIES,
+    CANONICAL_SENTIMENTS,
+    reindex_category_counts,
+)
+
+
+def build_classification_count_tables(summary: dict[str, Any]) -> dict[str, pd.DataFrame]:
+    """Build canonical-ordered count DataFrames preserving zero-count categories."""
+    intent_counts = reindex_category_counts(summary.get("intent_counts"), CANONICAL_INTENTS)
+    sentiment_counts = reindex_category_counts(summary.get("sentiment_counts"), CANONICAL_SENTIMENTS)
+    priority_counts = reindex_category_counts(summary.get("priority_counts"), CANONICAL_PRIORITIES)
+    return {
+        "intent": pd.DataFrame(list(intent_counts.items()), columns=["Intent", "Count"]),
+        "sentiment": pd.DataFrame(list(sentiment_counts.items()), columns=["Sentiment", "Count"]),
+        "priority": pd.DataFrame(list(priority_counts.items()), columns=["Priority", "Count"]),
+    }
+
 
 def render_classification_tab(
     classification_metrics: dict[str, Any] | None,
@@ -44,25 +63,26 @@ def render_classification_tab(
         st.warning("Live classification counts are unavailable while the backend API is unreachable.")
         return
 
+    tables = build_classification_count_tables(summary)
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown("**Intent Counts**")
         st.dataframe(
-            pd.DataFrame(list(summary.get("intent_counts", {}).items()), columns=["Intent", "Count"]),
+            tables["intent"],
             use_container_width=True,
             hide_index=True,
         )
     with c2:
         st.markdown("**Sentiment Counts**")
         st.dataframe(
-            pd.DataFrame(list(summary.get("sentiment_counts", {}).items()), columns=["Sentiment", "Count"]),
+            tables["sentiment"],
             use_container_width=True,
             hide_index=True,
         )
     with c3:
         st.markdown("**ML Priority Counts (Supporting)**")
         st.dataframe(
-            pd.DataFrame(list(summary.get("priority_counts", {}).items()), columns=["Priority", "Count"]),
+            tables["priority"],
             use_container_width=True,
             hide_index=True,
         )

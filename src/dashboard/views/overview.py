@@ -7,14 +7,26 @@ from typing import Any, Callable
 import pandas as pd
 import streamlit as st
 
-from src.dashboard.data_loaders import ALLOWED_TICKET_FIELDS
+from src.dashboard.data_loaders import (
+    ALLOWED_TICKET_FIELDS,
+    CANONICAL_INTENTS,
+    CANONICAL_PRIORITIES,
+    CANONICAL_ROUTING_TEAMS,
+    CANONICAL_SENTIMENTS,
+    reindex_category_counts,
+)
 
 
-def _dict_to_chart_df(counts: dict[str, int], label_col: str) -> pd.DataFrame:
-    if not counts:
+def _dict_to_chart_df(
+    counts: dict[str, int] | None,
+    label_col: str,
+    canonical: tuple[str, ...] | None = None,
+) -> pd.DataFrame:
+    normalized = reindex_category_counts(counts, canonical) if canonical is not None else dict(sorted((counts or {}).items()))
+    if not normalized:
         return pd.DataFrame(columns=[label_col, "count"])
     return pd.DataFrame(
-        [{"label": k, "count": v} for k, v in sorted(counts.items())]
+        [{"label": k, "count": v} for k, v in normalized.items()]
     ).rename(columns={"label": label_col})
 
 
@@ -60,14 +72,14 @@ def render_overview_tab(
     col_a, col_b = st.columns(2)
     with col_a:
         st.markdown("**Intent Distribution**")
-        df_int = _dict_to_chart_df(summary.get("intent_counts", {}), "Intent")
+        df_int = _dict_to_chart_df(summary.get("intent_counts", {}), "Intent", CANONICAL_INTENTS)
         if not df_int.empty:
             st.bar_chart(df_int.set_index("Intent"))
         else:
             st.info("No live intent data yet.")
 
         st.markdown("**Priority Distribution (ML Supporting Signal)**")
-        df_prio = _dict_to_chart_df(summary.get("priority_counts", {}), "Priority")
+        df_prio = _dict_to_chart_df(summary.get("priority_counts", {}), "Priority", CANONICAL_PRIORITIES)
         if not df_prio.empty:
             st.bar_chart(df_prio.set_index("Priority"))
         else:
@@ -75,14 +87,14 @@ def render_overview_tab(
 
     with col_b:
         st.markdown("**Sentiment Distribution**")
-        df_sent = _dict_to_chart_df(summary.get("sentiment_counts", {}), "Sentiment")
+        df_sent = _dict_to_chart_df(summary.get("sentiment_counts", {}), "Sentiment", CANONICAL_SENTIMENTS)
         if not df_sent.empty:
             st.bar_chart(df_sent.set_index("Sentiment"))
         else:
             st.info("No live sentiment data yet.")
 
         st.markdown("**Routing Team Distribution**")
-        df_team = _dict_to_chart_df(summary.get("routing_team_counts", {}), "Routing Team")
+        df_team = _dict_to_chart_df(summary.get("routing_team_counts", {}), "Routing Team", CANONICAL_ROUTING_TEAMS)
         if not df_team.empty:
             st.bar_chart(df_team.set_index("Routing Team"))
         else:

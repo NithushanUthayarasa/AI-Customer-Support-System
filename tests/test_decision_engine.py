@@ -41,7 +41,7 @@ def test_2_pos_failure_end_to_end() -> None:
 
 
 def test_3_normal_product_inquiry() -> None:
-    """Test 3: Normal product inquiry -> General Support / Low / No escalation."""
+    """Test 3: Normal product inquiry -> Customer Support / Low / No escalation."""
     engine = DecisionEngine()
     res = engine.decide(
         {
@@ -56,7 +56,7 @@ def test_3_normal_product_inquiry() -> None:
             },
         }
     )
-    assert res["routing_team"] == "General Support"
+    assert res["routing_team"] == "Customer Support"
     assert res["operational_priority"] in {"Low", "Medium"}
     assert res["escalation_required"] is False
 
@@ -183,13 +183,13 @@ def test_9_hardened_financial_phrases_end_to_end() -> None:
 
 
 def test_10_hardened_general_info_and_technical_guard() -> None:
-    """Product info routes to General Support / Low, while 'product stopped working' stays Technical."""
+    """Product info routes to Customer Support / Low, while 'product stopped working' stays Technical."""
     engine = DecisionEngine()
     gen_res = engine.predict_and_decide(
         "Product information",
         "Can you tell me more about this product and whether it would be suitable for my needs?",
     )
-    assert gen_res["routing_team"] == "General Support"
+    assert gen_res["routing_team"] == "Customer Support"
     assert gen_res["operational_priority"] == "Low"
     assert gen_res["escalation_required"] is False
 
@@ -256,7 +256,7 @@ def test_12_paraphrase_regression_cases() -> None:
         "Which product should I buy?",
         "I am comparing your available products and would like advice on which option is suitable for my needs.",
     )
-    assert r4["routing_team"] == "General Support"
+    assert r4["routing_team"] == "Customer Support"
     assert r4["operational_priority"] == "Low"
     assert r4["escalation_required"] is False
 

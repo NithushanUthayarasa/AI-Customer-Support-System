@@ -72,9 +72,23 @@ def test_01_history_store_init_empty_insert_and_aggregation(tmp_path: Path) -> N
 
         summary = store.get_summary()
         assert summary["total_tickets"] == 3
-        assert summary["intent_counts"] == {"Account": 1, "Billing": 2}
-        assert summary["sentiment_counts"] == {"Negative": 2, "Neutral": 1}
-        assert summary["routing_team_counts"] == {"Account Support": 1, "Finance": 2}
+        assert summary["intent_counts"] == {
+            "Billing": 2,
+            "Technical": 0,
+            "Account": 1,
+            "Service": 0,
+            "General": 0,
+        }
+        assert summary["sentiment_counts"] == {"Positive": 0, "Neutral": 1, "Negative": 2}
+        assert summary["priority_counts"] == {"Low": 0, "Medium": 1, "High": 2, "Critical": 0}
+        assert summary["operational_priority_counts"] == {"Low": 0, "Medium": 1, "High": 2, "Critical": 0}
+        assert summary["routing_team_counts"] == {
+            "Finance": 2,
+            "Technical Support": 0,
+            "Account Support": 1,
+            "Service Operations": 0,
+            "Customer Support": 0,
+        }
         assert summary["escalation_count"] == 2
         assert summary["human_review_count"] == 1
         assert summary["rag_status_counts"] == {"ABSTAINED": 1, "ANSWERED": 2}
@@ -204,3 +218,67 @@ def test_06_storage_failure_does_not_break_ticket_processing(tmp_path: Path) -> 
         )
         assert resp.status_code == 200
         assert resp.json()["resolution"]["status"] == "ANSWERED"
+
+
+def test_07_history_store_idempotent_correlation_id_and_test_isolation(tmp_path: Path) -> None:
+    """Duplicate correlation_id is ignored, distinct IDs insert separately, and default DB is isolated."""
+    import src.api.services.history_store as hs_mod
+
+    assert hs_mod.DEFAULT_HISTORY_DB_PATH.parent == tmp_path
+
+    store = TicketHistoryStore(db_path=tmp_path / "idempotent.db")
+    store.initialize()
+    try:
+        assert store.insert_outcome(_sample_outcome(corr_id="dup-corr-1", ticket_id="T-1")) is True
+        assert store.insert_outcome(_sample_outcome(corr_id="dup-corr-1", ticket_id="T-1")) is True
+        assert store.insert_outcome(_sample_outcome(corr_id="uniq-corr-2", ticket_id="T-2")) is True
+
+        # Missing correlation_id safely generates a unique ID
+        no_corr = _sample_outcome(corr_id="", ticket_id="T-3")
+        assert store.insert_outcome(no_corr) is True
+
+        summary = store.get_summary()
+        assert summary["total_tickets"] == 3
+        recent = store.get_recent_tickets(limit=10)
+        assert len(recent) == 3
+    finally:
+        store.close()
+
+
+def test_08_analytics_summary_canonical_zero_counts_and_general_routing(tmp_path: Path) -> None:
+    """Empty/partial DB returns all canonical zero-count categories and General routes to Customer Support."""
+    app = create_app(history_db_path=tmp_path / "canonical.db")
+    with TestClient(app) as client:
+        empty = client.get("/api/v1/analytics/summary").json()
+        assert list(empty["intent_counts"].keys()) == ["Billing", "Technical", "Account", "Service", "General"]
+        assert list(empty["sentiment_counts"].keys()) == ["Positive", "Neutral", "Negative"]
+        assert list(empty["priority_counts"].keys()) == ["Low", "Medium", "High", "Critical"]
+        assert list(empty["operational_priority_counts"].keys()) == ["Low", "Medium", "High", "Critical"]
+        assert list(empty["routing_team_counts"].keys()) == [
+            "Finance",
+            "Technical Support",
+            "Account Support",
+            "Service Operations",
+            "Customer Support",
+        ]
+        assert empty["intent_counts"]["General"] == 0
+        assert empty["sentiment_counts"]["Positive"] == 0
+
+        # General product-info query routes to Customer Support through live API
+        proc = client.post(
+            "/api/v1/tickets/process",
+            json={
+                "subject": "Product recommendation",
+                "description": "Which product is best for my small business requirements?",
+            },
+            headers={"X-Correlation-ID": "gen-route-1"},
+        )
+        assert proc.status_code == 200
+        assert proc.json()["decision"]["routing_team"] == "Customer Support"
+
+        after = client.get("/api/v1/analytics/summary").json()
+        assert after["total_tickets"] == 1
+        assert after["routing_team_counts"]["Customer Support"] == 1
+        assert after["routing_team_counts"]["Finance"] == 0
+        assert after["intent_counts"]["General"] == 1
+        assert after["intent_counts"]["Billing"] == 0
