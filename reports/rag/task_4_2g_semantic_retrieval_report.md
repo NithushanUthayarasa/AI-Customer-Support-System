@@ -106,6 +106,31 @@ pytest -q
 
 ## 10. Known Limitations
 
-1. **Optional runtime dependencies not pre-installed:** Live `all-MiniLM-L6-v2` + `faiss-cpu` inference requires installing `sentence-transformers` and `faiss-cpu` and caching the model locally (offline environments without pre-cached weights cannot download from HuggingFace).
+1. **Optional runtime dependencies not pre-installed globally:** Live `all-MiniLM-L6-v2` + `faiss-cpu` inference runs in the project `.venv` on `D:` (`HF_HOME=D:\huggingface_cache`); offline environments without pre-cached weights cannot download from HuggingFace.
 2. **Evidence gate coupling:** Even with semantic retrieval, frozen Task 4.2D `EvidenceAssessor` still applies lexical OOV/coverage rules; Task 4.2H must evaluate whether Task 4.2D behaves differently with semantic top-`k` candidates.
 3. **No comparative benchmark claim yet:** Semantic vs. TF-IDF retrieval quality (Recall@K, MRR, latency) is deferred to **Task 4.2H**.
+
+---
+
+## 11. Live Environment Verification (Task 4.2G.1)
+
+Verified in isolated project virtual environment `D:\Neirah AI-Customer-Support-System\.venv` (`--system-site-packages`, `HF_HOME=D:\huggingface_cache`):
+
+- **Python Version:** `3.13.5`
+- **Installed Versions:** `sentence-transformers==6.3.0`, `faiss-cpu==1.16.1`, `torch==2.15.0+cpu`, `transformers==5.26.0`
+- **Model:** `sentence-transformers/all-MiniLM-L6-v2` downloaded and loaded cleanly into `D:\huggingface_cache`
+- **Embedding Verification:** Dimension `384`, finite float32 values, non-zero raw norm (`1.000000`), unit L2 norm (`1.000000`)
+- **Real FAISS Index (`IndexFlatIP`):** Built over all `18` KB documents (`ntotal=18, d=384`); `save_index` + `load_index` verified identical top-5 rankings
+- **Real Retrieval Examples (Live Model + FAISS):**
+  - `"I was charged twice for my subscription."` -> `KB-BILL-001` (`score=0.637408`)
+  - `"Our payment terminal has stopped processing transactions."` -> `KB-TECH-001` (`score=0.559096`)
+  - `"How can I reset my account password?"` -> `KB-ACCT-001` (`score=0.611829`)
+  - `"How do I cancel my subscription?"` -> `KB-SERV-001` (`score=0.778661`)
+- **Live Semantic Pipeline Compatibility:**
+  - Default `RAGPipeline()` confirmed to still use `TFIDFRetriever`
+  - `RAGPipeline(retriever=SemanticRetriever(...))` returned `ANSWERED` (`used=['KB-ACCT-001']`, `1` valid citation) for `"How can I reset my account password?"` and `ABSTAINED` (`citations=[]`, `reason=unsupported_concepts_oov`) for `"Do you accept Bitcoin or wire transfers for annual invoices?"`
+- **Offline Unit Tests vs. Live Integration Tests:**
+  - `tests/test_rag_semantic_retriever.py` (`9` offline unit tests + `1` live integration test): **`10 passed in 8.92s`** (`HF_HUB_OFFLINE=1`, zero skipped)
+  - Existing RAG regression tests (`test_rag_knowledge_base.py`, `test_rag_retriever.py`, `test_rag_evidence.py`, `test_rag_generator.py`, `test_rag_pipeline.py`): **`48 passed in 3.06s`**
+  - Full `pytest -q` in `.venv`: **`159 passed in 38.50s`** (`0` failed, `0` skipped)
+
