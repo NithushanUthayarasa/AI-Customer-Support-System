@@ -10,6 +10,8 @@ from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 
 from src.api.config import APISettings, DEFAULT_SETTINGS
+from src.api.routes.classify import router as classify_router
+from src.api.routes.decision import router as decision_router
 from src.api.routes.health import router as health_router
 from src.api.schemas.common import ErrorResponse
 from src.api.services.model_registry import ModelRegistry, ServiceNotReadyError
@@ -64,6 +66,8 @@ def create_app(
         )
 
     application.include_router(health_router)
+    application.include_router(classify_router)
+    application.include_router(decision_router)
     return application
 
 

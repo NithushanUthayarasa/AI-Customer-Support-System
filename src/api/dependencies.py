@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from fastapi import Request
+from fastapi import Depends, Request
 
+from src.api.services.decision_service import DecisionService
 from src.api.services.model_registry import ModelRegistry, ServiceNotReadyError
 from src.decision.decision_engine import DecisionEngine
 from src.rag.pipeline import RAGPipeline
@@ -31,3 +32,10 @@ def get_rag_pipeline(request: Request) -> RAGPipeline:
     if not registry.rag_ready or registry.rag_pipeline is None:
         raise ServiceNotReadyError("RAG resolution subsystem is not ready.")
     return registry.rag_pipeline
+
+
+def get_decision_service(
+    engine: DecisionEngine = Depends(get_decision_engine),
+) -> DecisionService:
+    """Provide DecisionService backed by the initialized DecisionEngine."""
+    return DecisionService(decision_engine=engine)
