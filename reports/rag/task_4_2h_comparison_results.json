@@ -1,0 +1,3012 @@
+{
+  "benchmark": {
+    "kb_path": "D:\\Neirah AI-Customer-Support-System\\data\\knowledge_base\\knowledge_base.jsonl",
+    "eval_path": "D:\\Neirah AI-Customer-Support-System\\data\\knowledge_base\\retrieval_eval.jsonl",
+    "kb_documents": 18,
+    "total_queries": 60,
+    "answerable_queries": 55,
+    "unsupported_queries": 5
+  },
+  "configuration": {
+    "python_version": "3.13.5",
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "sublinear_tf": true,
+      "min_df": 1
+    },
+    "semantic": {
+      "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_dim": 384,
+      "index_type": "IndexFlatIP",
+      "normalized_cosine": true
+    },
+    "repetitions_for_latency": 10
+  },
+  "build_times_ms": {
+    "tfidf_build_ms": 6.5768,
+    "semantic_model_load_and_index_build_ms": 6762.0976,
+    "semantic_first_query_ms": 13.1026
+  },
+  "tfidf_retrieval": {
+    "kb_documents": 18,
+    "total_queries": 60,
+    "answerable_count": 55,
+    "unsupported_count": 5,
+    "overall_answerable": {
+      "count": 55,
+      "recall@1": 0.8545,
+      "recall@3": 0.9636,
+      "recall@5": 0.9636,
+      "mrr": 0.906
+    },
+    "per_domain": {
+      "Billing": {
+        "count": 15,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "Technical": {
+        "count": 11,
+        "recall@1": 0.9091,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9545
+      },
+      "Account": {
+        "count": 11,
+        "recall@1": 0.9091,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9394
+      },
+      "Service": {
+        "count": 11,
+        "recall@1": 0.5455,
+        "recall@3": 0.8182,
+        "recall@5": 0.8182,
+        "mrr": 0.6814
+      },
+      "General": {
+        "count": 7,
+        "recall@1": 0.8571,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9286
+      }
+    },
+    "per_query_type": {
+      "ambiguous_answerable": {
+        "count": 5,
+        "recall@1": 0.6,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.7667
+      },
+      "direct": {
+        "count": 15,
+        "recall@1": 0.9333,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9667
+      },
+      "multi_complaint": {
+        "count": 5,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "count": 15,
+        "recall@1": 0.8,
+        "recall@3": 0.8667,
+        "recall@5": 0.8667,
+        "mrr": 0.8442
+      },
+      "short": {
+        "count": 7,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "spelling_noisy": {
+        "count": 8,
+        "recall@1": 0.75,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.8542
+      }
+    },
+    "unsupported": {
+      "count": 5,
+      "positive_score_count": 5,
+      "zero_or_negative_score_count": 0,
+      "top1_score_min": 0.086816,
+      "top1_score_median": 0.139166,
+      "top1_score_max": 0.183693,
+      "details": [
+        {
+          "query_id": "RAG-Q056",
+          "query": "Can I change the delivery address after the package has shipped?",
+          "domain": "Service",
+          "top1_document_id": "KB-SERV-003",
+          "top1_domain": "Service",
+          "top1_score": 0.139166,
+          "top3_document_ids": [
+            "KB-SERV-003",
+            "KB-ACCT-003",
+            "KB-BILL-004"
+          ]
+        },
+        {
+          "query_id": "RAG-Q057",
+          "query": "Can I transfer billing ownership of my subscription to another employee?",
+          "domain": "Billing",
+          "top1_document_id": "KB-SERV-001",
+          "top1_domain": "Service",
+          "top1_score": 0.183693,
+          "top3_document_ids": [
+            "KB-SERV-001",
+            "KB-BILL-004",
+            "KB-SERV-002"
+          ]
+        },
+        {
+          "query_id": "RAG-Q058",
+          "query": "Do you support offline Apple Pay tap-to-pay on iOS without a terminal?",
+          "domain": "Technical",
+          "top1_document_id": "KB-TECH-001",
+          "top1_domain": "Technical",
+          "top1_score": 0.143867,
+          "top3_document_ids": [
+            "KB-TECH-001",
+            "KB-BILL-002",
+            "KB-ACCT-001"
+          ]
+        },
+        {
+          "query_id": "RAG-Q059",
+          "query": "Can I merge two separate user accounts into one login?",
+          "domain": "Account",
+          "top1_document_id": "KB-ACCT-002",
+          "top1_domain": "Account",
+          "top1_score": 0.118517,
+          "top3_document_ids": [
+            "KB-ACCT-002",
+            "KB-BILL-001",
+            "KB-ACCT-003"
+          ]
+        },
+        {
+          "query_id": "RAG-Q060",
+          "query": "Do you offer a 50 percent non-profit discount on Enterprise annual plans?",
+          "domain": "General",
+          "top1_document_id": "KB-GEN-001",
+          "top1_domain": "General",
+          "top1_score": 0.086816,
+          "top3_document_ids": [
+            "KB-GEN-001",
+            "KB-GEN-002",
+            "KB-BILL-002"
+          ]
+        }
+      ]
+    },
+    "latency_ms": {
+      "repetitions": 10,
+      "total_timed_queries": 600,
+      "mean_ms": 0.6666,
+      "median_ms": 0.638,
+      "p95_ms": 0.9253
+    },
+    "answerable_details": [
+      {
+        "query_id": "RAG-Q001",
+        "query": "I forgot my password and need to reset it.",
+        "query_type": "direct",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.220121,
+        "top1_document_id": "KB-ACCT-001",
+        "top1_domain": "Account",
+        "top1_score": 0.220121,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q002",
+        "query": "My account is locked after too many failed login attempts.",
+        "query_type": "direct",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.347287,
+        "top1_document_id": "KB-ACCT-002",
+        "top1_domain": "Account",
+        "top1_score": 0.347287,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q003",
+        "query": "How do I update my account email address and MFA settings?",
+        "query_type": "direct",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.358659,
+        "top1_document_id": "KB-ACCT-003",
+        "top1_domain": "Account",
+        "top1_score": 0.358659,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q004",
+        "query": "I was charged twice for my subscription this month.",
+        "query_type": "direct",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.162116,
+        "top1_document_id": "KB-BILL-001",
+        "top1_domain": "Billing",
+        "top1_score": 0.162116,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q005",
+        "query": "There is an unauthorized transaction on my card statement.",
+        "query_type": "direct",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.260509,
+        "top1_document_id": "KB-BILL-002",
+        "top1_domain": "Billing",
+        "top1_score": 0.260509,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q006",
+        "query": "How long does it take to receive a refund?",
+        "query_type": "direct",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.089169,
+        "top1_document_id": "KB-BILL-003",
+        "top1_domain": "Billing",
+        "top1_score": 0.089169,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q007",
+        "query": "Where can I download my past invoices and receipts?",
+        "query_type": "direct",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.314039,
+        "top1_document_id": "KB-BILL-004",
+        "top1_domain": "Billing",
+        "top1_score": 0.314039,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q008",
+        "query": "What features are included in Starter versus Enterprise?",
+        "query_type": "direct",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.17505,
+        "top1_document_id": "KB-GEN-001",
+        "top1_domain": "General",
+        "top1_score": 0.17505,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q009",
+        "query": "What are your customer support operating hours?",
+        "query_type": "direct",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.219902,
+        "top1_document_id": "KB-GEN-003",
+        "top1_domain": "General",
+        "top1_score": 0.219902,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q010",
+        "query": "I want to cancel my subscription before the next renewal.",
+        "query_type": "direct",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 2,
+        "first_relevant_score": 0.158798,
+        "top1_document_id": "KB-SERV-002",
+        "top1_domain": "Service",
+        "top1_score": 0.175175,
+        "mrr": 0.5,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q011",
+        "query": "How do I upgrade or downgrade my service plan?",
+        "query_type": "direct",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.195419,
+        "top1_document_id": "KB-SERV-002",
+        "top1_domain": "Service",
+        "top1_score": 0.195419,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q012",
+        "query": "My hardware order shipment is delayed and tracking has not moved.",
+        "query_type": "direct",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.280953,
+        "top1_document_id": "KB-SERV-003",
+        "top1_domain": "Service",
+        "top1_score": 0.280953,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q013",
+        "query": "Our POS terminal stopped working and cannot process payments.",
+        "query_type": "direct",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.352678,
+        "top1_document_id": "KB-TECH-001",
+        "top1_domain": "Technical",
+        "top1_score": 0.352678,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q014",
+        "query": "The application crashes on startup after the update.",
+        "query_type": "direct",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.390918,
+        "top1_document_id": "KB-TECH-002",
+        "top1_domain": "Technical",
+        "top1_score": 0.390918,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q015",
+        "query": "My device keeps disconnecting from Wi-Fi.",
+        "query_type": "direct",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.15046,
+        "top1_document_id": "KB-TECH-003",
+        "top1_domain": "Technical",
+        "top1_score": 0.15046,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q016",
+        "query": "I cannot remember my login credentials and need to get back in.",
+        "query_type": "paraphrase",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.13001,
+        "top1_document_id": "KB-ACCT-001",
+        "top1_domain": "Account",
+        "top1_score": 0.13001,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q017",
+        "query": "Why am I blocked from signing in after typing the wrong code?",
+        "query_type": "paraphrase",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.09987,
+        "top1_document_id": "KB-ACCT-002",
+        "top1_domain": "Account",
+        "top1_score": 0.09987,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q018",
+        "query": "I need to switch the inbox tied to my profile and set up two-step verification.",
+        "query_type": "paraphrase",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.2099,
+        "top1_document_id": "KB-ACCT-003",
+        "top1_domain": "Account",
+        "top1_score": 0.2099,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q019",
+        "query": "My bank statement shows two identical deductions for one monthly fee.",
+        "query_type": "paraphrase",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.180316,
+        "top1_document_id": "KB-BILL-001",
+        "top1_domain": "Billing",
+        "top1_score": 0.180316,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q020",
+        "query": "Someone used my card for a purchase I never authorized.",
+        "query_type": "paraphrase",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.098438,
+        "top1_document_id": "KB-BILL-002",
+        "top1_domain": "Billing",
+        "top1_score": 0.098438,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q021",
+        "query": "When will the money return to my bank after my return was approved?",
+        "query_type": "paraphrase",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.1199,
+        "top1_document_id": "KB-BILL-003",
+        "top1_domain": "Billing",
+        "top1_score": 0.1199,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q022",
+        "query": "I need PDF copies of last year's statements with our company tax number.",
+        "query_type": "paraphrase",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.130528,
+        "top1_document_id": "KB-BILL-004",
+        "top1_domain": "Billing",
+        "top1_score": 0.130528,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q023",
+        "query": "Which package fits a growing team handling around a thousand requests monthly?",
+        "query_type": "paraphrase",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.114157,
+        "top1_document_id": "KB-GEN-002",
+        "top1_domain": "General",
+        "top1_score": 0.114157,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q024",
+        "query": "What is the expected wait time before an agent replies to a medium ticket?",
+        "query_type": "paraphrase",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.088523,
+        "top1_document_id": "KB-GEN-003",
+        "top1_domain": "General",
+        "top1_score": 0.088523,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q025",
+        "query": "Please end my membership so I am not billed again next cycle.",
+        "query_type": "paraphrase",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 2,
+        "first_relevant_score": 0.081254,
+        "top1_document_id": "KB-SERV-002",
+        "top1_domain": "Service",
+        "top1_score": 0.117553,
+        "mrr": 0.5,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q026",
+        "query": "If I move to a lower tier today, when do I lose the extra tools?",
+        "query_type": "paraphrase",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-002"
+        ],
+        "first_relevant_rank": 16,
+        "first_relevant_score": 0.014257,
+        "top1_document_id": "KB-BILL-001",
+        "top1_domain": "Billing",
+        "top1_score": 0.097475,
+        "mrr": 0.0625,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0
+      },
+      {
+        "query_id": "RAG-Q027",
+        "query": "The courier says my box arrived, yet nothing is at my front door.",
+        "query_type": "paraphrase",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-003"
+        ],
+        "first_relevant_rank": 10,
+        "first_relevant_score": 0.021959,
+        "top1_document_id": "KB-SERV-002",
+        "top1_domain": "Service",
+        "top1_score": 0.091221,
+        "mrr": 0.1,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0
+      },
+      {
+        "query_id": "RAG-Q028",
+        "query": "I paid hours ago, but the new workspace still says pending.",
+        "query_type": "paraphrase",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.179635,
+        "top1_document_id": "KB-SERV-004",
+        "top1_domain": "Service",
+        "top1_score": 0.179635,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q029",
+        "query": "The software closes immediately every time I double-click the icon.",
+        "query_type": "paraphrase",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.168512,
+        "top1_document_id": "KB-TECH-002",
+        "top1_domain": "Technical",
+        "top1_score": 0.168512,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q030",
+        "query": "Our records vanished after the app froze and won't sync.",
+        "query_type": "paraphrase",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.184494,
+        "top1_document_id": "KB-TECH-004",
+        "top1_domain": "Technical",
+        "top1_score": 0.184494,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q031",
+        "query": "I cant remmember my passwrod and cant loggin to my accout.",
+        "query_type": "spelling_noisy",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.086213,
+        "top1_document_id": "KB-ACCT-001",
+        "top1_domain": "Account",
+        "top1_score": 0.086213,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q032",
+        "query": "My accnt is lokced out becuz of wrong pass attempts.",
+        "query_type": "spelling_noisy",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.144732,
+        "top1_document_id": "KB-ACCT-002",
+        "top1_domain": "Account",
+        "top1_score": 0.144732,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q033",
+        "query": "I was chargd twise for my subscrption pls refnd.",
+        "query_type": "spelling_noisy",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.082174,
+        "top1_document_id": "KB-BILL-001",
+        "top1_domain": "Billing",
+        "top1_score": 0.082174,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q034",
+        "query": "Need my invoce pdf and recipt for last month.",
+        "query_type": "spelling_noisy",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.055927,
+        "top1_document_id": "KB-BILL-004",
+        "top1_domain": "Billing",
+        "top1_score": 0.055927,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q035",
+        "query": "POS termnal stoped workng cant proces card paymnts.",
+        "query_type": "spelling_noisy",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.144529,
+        "top1_document_id": "KB-TECH-001",
+        "top1_domain": "Technical",
+        "top1_score": 0.144529,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q036",
+        "query": "Softwre crashs on strtup wont open.",
+        "query_type": "spelling_noisy",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.129649,
+        "top1_document_id": "KB-TECH-002",
+        "top1_domain": "Technical",
+        "top1_score": 0.129649,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q037",
+        "query": "Cancle my servce and stop renwal.",
+        "query_type": "spelling_noisy",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 3,
+        "first_relevant_score": 0.069939,
+        "top1_document_id": "KB-TECH-001",
+        "top1_domain": "Technical",
+        "top1_score": 0.076388,
+        "mrr": 0.333333,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q038",
+        "query": "Wich prodct tier is bst for a small shop?",
+        "query_type": "spelling_noisy",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-002"
+        ],
+        "first_relevant_rank": 2,
+        "first_relevant_score": 0.061779,
+        "top1_document_id": "KB-GEN-001",
+        "top1_domain": "General",
+        "top1_score": 0.095985,
+        "mrr": 0.5,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q039",
+        "query": "account locked",
+        "query_type": "short",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.197365,
+        "top1_document_id": "KB-ACCT-002",
+        "top1_domain": "Account",
+        "top1_score": 0.197365,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q040",
+        "query": "duplicate charge",
+        "query_type": "short",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.225815,
+        "top1_document_id": "KB-BILL-001",
+        "top1_domain": "Billing",
+        "top1_score": 0.225815,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q041",
+        "query": "refund timeline",
+        "query_type": "short",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.191996,
+        "top1_document_id": "KB-BILL-003",
+        "top1_domain": "Billing",
+        "top1_score": 0.191996,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q042",
+        "query": "wifi disconnects",
+        "query_type": "short",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.07988,
+        "top1_document_id": "KB-TECH-003",
+        "top1_domain": "Technical",
+        "top1_score": 0.07988,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q043",
+        "query": "cancel subscription",
+        "query_type": "short",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.183011,
+        "top1_document_id": "KB-SERV-001",
+        "top1_domain": "Service",
+        "top1_score": 0.183011,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q044",
+        "query": "support hours",
+        "query_type": "short",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.212387,
+        "top1_document_id": "KB-GEN-003",
+        "top1_domain": "General",
+        "top1_score": 0.212387,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q045",
+        "query": "data loss",
+        "query_type": "short",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.322458,
+        "top1_document_id": "KB-TECH-004",
+        "top1_domain": "Technical",
+        "top1_score": 0.322458,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q046",
+        "query": "I was charged twice and now I am also locked out of my account.",
+        "query_type": "multi_complaint",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001",
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.140805,
+        "top1_document_id": "KB-ACCT-002",
+        "top1_domain": "Account",
+        "top1_score": 0.140805,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q047",
+        "query": "I want to cancel my subscription because I was billed twice.",
+        "query_type": "multi_complaint",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001",
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.136893,
+        "top1_document_id": "KB-SERV-001",
+        "top1_domain": "Service",
+        "top1_score": 0.136893,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q048",
+        "query": "The app crashed and I lost my data, plus my POS terminal is down.",
+        "query_type": "multi_complaint",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-004",
+          "KB-TECH-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.176823,
+        "top1_document_id": "KB-TECH-001",
+        "top1_domain": "Technical",
+        "top1_score": 0.176823,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q049",
+        "query": "I forgot my password and also need to update my account email.",
+        "query_type": "multi_complaint",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001",
+          "KB-ACCT-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.203593,
+        "top1_document_id": "KB-ACCT-003",
+        "top1_domain": "Account",
+        "top1_score": 0.203593,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q050",
+        "query": "My hardware shipment is delayed and my service activation is still pending.",
+        "query_type": "multi_complaint",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-003",
+          "KB-SERV-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.356891,
+        "top1_document_id": "KB-SERV-004",
+        "top1_domain": "Service",
+        "top1_score": 0.356891,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q051",
+        "query": "The payment machine at our store isn't working and customers can't pay.",
+        "query_type": "ambiguous_answerable",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-001"
+        ],
+        "first_relevant_rank": 2,
+        "first_relevant_score": 0.074834,
+        "top1_document_id": "KB-BILL-004",
+        "top1_domain": "Billing",
+        "top1_score": 0.143244,
+        "mrr": 0.5,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q052",
+        "query": "I see a weird charge I didn't make, could it be a renewal?",
+        "query_type": "ambiguous_answerable",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.088314,
+        "top1_document_id": "KB-BILL-002",
+        "top1_domain": "Billing",
+        "top1_score": 0.088314,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q053",
+        "query": "Something is wrong with my access and I can't get in.",
+        "query_type": "ambiguous_answerable",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001",
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 3,
+        "first_relevant_score": 0.085321,
+        "top1_document_id": "KB-SERV-001",
+        "top1_domain": "Service",
+        "top1_score": 0.121634,
+        "mrr": 0.333333,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q054",
+        "query": "I'm not sure which option is best for my small business.",
+        "query_type": "ambiguous_answerable",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.137234,
+        "top1_document_id": "KB-GEN-002",
+        "top1_domain": "General",
+        "top1_score": 0.137234,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q055",
+        "query": "My order hasn't arrived and I'm still waiting.",
+        "query_type": "ambiguous_answerable",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.115157,
+        "top1_document_id": "KB-SERV-003",
+        "top1_domain": "Service",
+        "top1_score": 0.115157,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    ]
+  },
+  "semantic_retrieval": {
+    "kb_documents": 18,
+    "total_queries": 60,
+    "answerable_count": 55,
+    "unsupported_count": 5,
+    "overall_answerable": {
+      "count": 55,
+      "recall@1": 0.9273,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9576
+    },
+    "per_domain": {
+      "Billing": {
+        "count": 15,
+        "recall@1": 0.8667,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9111
+      },
+      "Technical": {
+        "count": 11,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "Account": {
+        "count": 11,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "Service": {
+        "count": 11,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "General": {
+        "count": 7,
+        "recall@1": 0.7143,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.8571
+      }
+    },
+    "per_query_type": {
+      "ambiguous_answerable": {
+        "count": 5,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "direct": {
+        "count": 15,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "multi_complaint": {
+        "count": 5,
+        "recall@1": 0.8,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.8667
+      },
+      "paraphrase": {
+        "count": 15,
+        "recall@1": 0.9333,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9667
+      },
+      "short": {
+        "count": 7,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "spelling_noisy": {
+        "count": 8,
+        "recall@1": 0.75,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.8542
+      }
+    },
+    "unsupported": {
+      "count": 5,
+      "positive_score_count": 5,
+      "zero_or_negative_score_count": 0,
+      "top1_score_min": 0.325506,
+      "top1_score_median": 0.34142,
+      "top1_score_max": 0.406033,
+      "details": [
+        {
+          "query_id": "RAG-Q056",
+          "query": "Can I change the delivery address after the package has shipped?",
+          "domain": "Service",
+          "top1_document_id": "KB-SERV-003",
+          "top1_domain": "Service",
+          "top1_score": 0.34142,
+          "top3_document_ids": [
+            "KB-SERV-003",
+            "KB-ACCT-003",
+            "KB-SERV-002"
+          ]
+        },
+        {
+          "query_id": "RAG-Q057",
+          "query": "Can I transfer billing ownership of my subscription to another employee?",
+          "domain": "Billing",
+          "top1_document_id": "KB-SERV-001",
+          "top1_domain": "Service",
+          "top1_score": 0.406033,
+          "top3_document_ids": [
+            "KB-SERV-001",
+            "KB-BILL-001",
+            "KB-SERV-002"
+          ]
+        },
+        {
+          "query_id": "RAG-Q058",
+          "query": "Do you support offline Apple Pay tap-to-pay on iOS without a terminal?",
+          "domain": "Technical",
+          "top1_document_id": "KB-TECH-001",
+          "top1_domain": "Technical",
+          "top1_score": 0.391419,
+          "top3_document_ids": [
+            "KB-TECH-001",
+            "KB-GEN-003",
+            "KB-BILL-002"
+          ]
+        },
+        {
+          "query_id": "RAG-Q059",
+          "query": "Can I merge two separate user accounts into one login?",
+          "domain": "Account",
+          "top1_document_id": "KB-ACCT-003",
+          "top1_domain": "Account",
+          "top1_score": 0.325506,
+          "top3_document_ids": [
+            "KB-ACCT-003",
+            "KB-ACCT-002",
+            "KB-ACCT-001"
+          ]
+        },
+        {
+          "query_id": "RAG-Q060",
+          "query": "Do you offer a 50 percent non-profit discount on Enterprise annual plans?",
+          "domain": "General",
+          "top1_document_id": "KB-GEN-002",
+          "top1_domain": "General",
+          "top1_score": 0.334816,
+          "top3_document_ids": [
+            "KB-GEN-002",
+            "KB-SERV-001",
+            "KB-GEN-001"
+          ]
+        }
+      ]
+    },
+    "latency_ms": {
+      "repetitions": 10,
+      "total_timed_queries": 600,
+      "mean_ms": 8.0008,
+      "median_ms": 7.8437,
+      "p95_ms": 10.2145
+    },
+    "answerable_details": [
+      {
+        "query_id": "RAG-Q001",
+        "query": "I forgot my password and need to reset it.",
+        "query_type": "direct",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.64304,
+        "top1_document_id": "KB-ACCT-001",
+        "top1_domain": "Account",
+        "top1_score": 0.64304,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q002",
+        "query": "My account is locked after too many failed login attempts.",
+        "query_type": "direct",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.721721,
+        "top1_document_id": "KB-ACCT-002",
+        "top1_domain": "Account",
+        "top1_score": 0.721721,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q003",
+        "query": "How do I update my account email address and MFA settings?",
+        "query_type": "direct",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.84128,
+        "top1_document_id": "KB-ACCT-003",
+        "top1_domain": "Account",
+        "top1_score": 0.84128,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q004",
+        "query": "I was charged twice for my subscription this month.",
+        "query_type": "direct",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.618803,
+        "top1_document_id": "KB-BILL-001",
+        "top1_domain": "Billing",
+        "top1_score": 0.618803,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q005",
+        "query": "There is an unauthorized transaction on my card statement.",
+        "query_type": "direct",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.622501,
+        "top1_document_id": "KB-BILL-002",
+        "top1_domain": "Billing",
+        "top1_score": 0.622501,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q006",
+        "query": "How long does it take to receive a refund?",
+        "query_type": "direct",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.682681,
+        "top1_document_id": "KB-BILL-003",
+        "top1_domain": "Billing",
+        "top1_score": 0.682681,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q007",
+        "query": "Where can I download my past invoices and receipts?",
+        "query_type": "direct",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.760755,
+        "top1_document_id": "KB-BILL-004",
+        "top1_domain": "Billing",
+        "top1_score": 0.760755,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q008",
+        "query": "What features are included in Starter versus Enterprise?",
+        "query_type": "direct",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.631917,
+        "top1_document_id": "KB-GEN-001",
+        "top1_domain": "General",
+        "top1_score": 0.631917,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q009",
+        "query": "What are your customer support operating hours?",
+        "query_type": "direct",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.667173,
+        "top1_document_id": "KB-GEN-003",
+        "top1_domain": "General",
+        "top1_score": 0.667173,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q010",
+        "query": "I want to cancel my subscription before the next renewal.",
+        "query_type": "direct",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.783876,
+        "top1_document_id": "KB-SERV-001",
+        "top1_domain": "Service",
+        "top1_score": 0.783876,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q011",
+        "query": "How do I upgrade or downgrade my service plan?",
+        "query_type": "direct",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.611191,
+        "top1_document_id": "KB-SERV-002",
+        "top1_domain": "Service",
+        "top1_score": 0.611191,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q012",
+        "query": "My hardware order shipment is delayed and tracking has not moved.",
+        "query_type": "direct",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.732619,
+        "top1_document_id": "KB-SERV-003",
+        "top1_domain": "Service",
+        "top1_score": 0.732619,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q013",
+        "query": "Our POS terminal stopped working and cannot process payments.",
+        "query_type": "direct",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.640603,
+        "top1_document_id": "KB-TECH-001",
+        "top1_domain": "Technical",
+        "top1_score": 0.640603,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q014",
+        "query": "The application crashes on startup after the update.",
+        "query_type": "direct",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.752099,
+        "top1_document_id": "KB-TECH-002",
+        "top1_domain": "Technical",
+        "top1_score": 0.752099,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q015",
+        "query": "My device keeps disconnecting from Wi-Fi.",
+        "query_type": "direct",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.499108,
+        "top1_document_id": "KB-TECH-003",
+        "top1_domain": "Technical",
+        "top1_score": 0.499108,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q016",
+        "query": "I cannot remember my login credentials and need to get back in.",
+        "query_type": "paraphrase",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.512974,
+        "top1_document_id": "KB-ACCT-001",
+        "top1_domain": "Account",
+        "top1_score": 0.512974,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q017",
+        "query": "Why am I blocked from signing in after typing the wrong code?",
+        "query_type": "paraphrase",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.383264,
+        "top1_document_id": "KB-ACCT-002",
+        "top1_domain": "Account",
+        "top1_score": 0.383264,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q018",
+        "query": "I need to switch the inbox tied to my profile and set up two-step verification.",
+        "query_type": "paraphrase",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.497519,
+        "top1_document_id": "KB-ACCT-003",
+        "top1_domain": "Account",
+        "top1_score": 0.497519,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q019",
+        "query": "My bank statement shows two identical deductions for one monthly fee.",
+        "query_type": "paraphrase",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.456449,
+        "top1_document_id": "KB-BILL-001",
+        "top1_domain": "Billing",
+        "top1_score": 0.456449,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q020",
+        "query": "Someone used my card for a purchase I never authorized.",
+        "query_type": "paraphrase",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.592671,
+        "top1_document_id": "KB-BILL-002",
+        "top1_domain": "Billing",
+        "top1_score": 0.592671,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q021",
+        "query": "When will the money return to my bank after my return was approved?",
+        "query_type": "paraphrase",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.552284,
+        "top1_document_id": "KB-BILL-003",
+        "top1_domain": "Billing",
+        "top1_score": 0.552284,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q022",
+        "query": "I need PDF copies of last year's statements with our company tax number.",
+        "query_type": "paraphrase",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.523521,
+        "top1_document_id": "KB-BILL-004",
+        "top1_domain": "Billing",
+        "top1_score": 0.523521,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q023",
+        "query": "Which package fits a growing team handling around a thousand requests monthly?",
+        "query_type": "paraphrase",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.49563,
+        "top1_document_id": "KB-GEN-002",
+        "top1_domain": "General",
+        "top1_score": 0.49563,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q024",
+        "query": "What is the expected wait time before an agent replies to a medium ticket?",
+        "query_type": "paraphrase",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-003"
+        ],
+        "first_relevant_rank": 2,
+        "first_relevant_score": 0.386238,
+        "top1_document_id": "KB-SERV-003",
+        "top1_domain": "Service",
+        "top1_score": 0.414102,
+        "mrr": 0.5,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q025",
+        "query": "Please end my membership so I am not billed again next cycle.",
+        "query_type": "paraphrase",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.652101,
+        "top1_document_id": "KB-SERV-001",
+        "top1_domain": "Service",
+        "top1_score": 0.652101,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q026",
+        "query": "If I move to a lower tier today, when do I lose the extra tools?",
+        "query_type": "paraphrase",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.337908,
+        "top1_document_id": "KB-SERV-002",
+        "top1_domain": "Service",
+        "top1_score": 0.337908,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q027",
+        "query": "The courier says my box arrived, yet nothing is at my front door.",
+        "query_type": "paraphrase",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.324024,
+        "top1_document_id": "KB-SERV-003",
+        "top1_domain": "Service",
+        "top1_score": 0.324024,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q028",
+        "query": "I paid hours ago, but the new workspace still says pending.",
+        "query_type": "paraphrase",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.445858,
+        "top1_document_id": "KB-SERV-004",
+        "top1_domain": "Service",
+        "top1_score": 0.445858,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q029",
+        "query": "The software closes immediately every time I double-click the icon.",
+        "query_type": "paraphrase",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.506157,
+        "top1_document_id": "KB-TECH-002",
+        "top1_domain": "Technical",
+        "top1_score": 0.506157,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q030",
+        "query": "Our records vanished after the app froze and won't sync.",
+        "query_type": "paraphrase",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.551666,
+        "top1_document_id": "KB-TECH-004",
+        "top1_domain": "Technical",
+        "top1_score": 0.551666,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q031",
+        "query": "I cant remmember my passwrod and cant loggin to my accout.",
+        "query_type": "spelling_noisy",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.43736,
+        "top1_document_id": "KB-ACCT-001",
+        "top1_domain": "Account",
+        "top1_score": 0.43736,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q032",
+        "query": "My accnt is lokced out becuz of wrong pass attempts.",
+        "query_type": "spelling_noisy",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.340311,
+        "top1_document_id": "KB-ACCT-002",
+        "top1_domain": "Account",
+        "top1_score": 0.340311,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q033",
+        "query": "I was chargd twise for my subscrption pls refnd.",
+        "query_type": "spelling_noisy",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001"
+        ],
+        "first_relevant_rank": 3,
+        "first_relevant_score": 0.082927,
+        "top1_document_id": "KB-SERV-002",
+        "top1_domain": "Service",
+        "top1_score": 0.094846,
+        "mrr": 0.333333,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q034",
+        "query": "Need my invoce pdf and recipt for last month.",
+        "query_type": "spelling_noisy",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.501072,
+        "top1_document_id": "KB-BILL-004",
+        "top1_domain": "Billing",
+        "top1_score": 0.501072,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q035",
+        "query": "POS termnal stoped workng cant proces card paymnts.",
+        "query_type": "spelling_noisy",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.461463,
+        "top1_document_id": "KB-TECH-001",
+        "top1_domain": "Technical",
+        "top1_score": 0.461463,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q036",
+        "query": "Softwre crashs on strtup wont open.",
+        "query_type": "spelling_noisy",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.441973,
+        "top1_document_id": "KB-TECH-002",
+        "top1_domain": "Technical",
+        "top1_score": 0.441973,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q037",
+        "query": "Cancle my servce and stop renwal.",
+        "query_type": "spelling_noisy",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.263361,
+        "top1_document_id": "KB-SERV-001",
+        "top1_domain": "Service",
+        "top1_score": 0.263361,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q038",
+        "query": "Wich prodct tier is bst for a small shop?",
+        "query_type": "spelling_noisy",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-002"
+        ],
+        "first_relevant_rank": 2,
+        "first_relevant_score": 0.377953,
+        "top1_document_id": "KB-GEN-001",
+        "top1_domain": "General",
+        "top1_score": 0.471241,
+        "mrr": 0.5,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q039",
+        "query": "account locked",
+        "query_type": "short",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.598376,
+        "top1_document_id": "KB-ACCT-002",
+        "top1_domain": "Account",
+        "top1_score": 0.598376,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q040",
+        "query": "duplicate charge",
+        "query_type": "short",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.599404,
+        "top1_document_id": "KB-BILL-001",
+        "top1_domain": "Billing",
+        "top1_score": 0.599404,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q041",
+        "query": "refund timeline",
+        "query_type": "short",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.598317,
+        "top1_document_id": "KB-BILL-003",
+        "top1_domain": "Billing",
+        "top1_score": 0.598317,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q042",
+        "query": "wifi disconnects",
+        "query_type": "short",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.487897,
+        "top1_document_id": "KB-TECH-003",
+        "top1_domain": "Technical",
+        "top1_score": 0.487897,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q043",
+        "query": "cancel subscription",
+        "query_type": "short",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.812198,
+        "top1_document_id": "KB-SERV-001",
+        "top1_domain": "Service",
+        "top1_score": 0.812198,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q044",
+        "query": "support hours",
+        "query_type": "short",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.649931,
+        "top1_document_id": "KB-GEN-003",
+        "top1_domain": "General",
+        "top1_score": 0.649931,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q045",
+        "query": "data loss",
+        "query_type": "short",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.542598,
+        "top1_document_id": "KB-TECH-004",
+        "top1_domain": "Technical",
+        "top1_score": 0.542598,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q046",
+        "query": "I was charged twice and now I am also locked out of my account.",
+        "query_type": "multi_complaint",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001",
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 3,
+        "first_relevant_score": 0.466577,
+        "top1_document_id": "KB-BILL-002",
+        "top1_domain": "Billing",
+        "top1_score": 0.473091,
+        "mrr": 0.333333,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q047",
+        "query": "I want to cancel my subscription because I was billed twice.",
+        "query_type": "multi_complaint",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-001",
+          "KB-SERV-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.757613,
+        "top1_document_id": "KB-SERV-001",
+        "top1_domain": "Service",
+        "top1_score": 0.757613,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q048",
+        "query": "The app crashed and I lost my data, plus my POS terminal is down.",
+        "query_type": "multi_complaint",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-004",
+          "KB-TECH-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.452022,
+        "top1_document_id": "KB-TECH-004",
+        "top1_domain": "Technical",
+        "top1_score": 0.452022,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q049",
+        "query": "I forgot my password and also need to update my account email.",
+        "query_type": "multi_complaint",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001",
+          "KB-ACCT-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.632082,
+        "top1_document_id": "KB-ACCT-001",
+        "top1_domain": "Account",
+        "top1_score": 0.632082,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q050",
+        "query": "My hardware shipment is delayed and my service activation is still pending.",
+        "query_type": "multi_complaint",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-003",
+          "KB-SERV-004"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.652259,
+        "top1_document_id": "KB-SERV-004",
+        "top1_domain": "Service",
+        "top1_score": 0.652259,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q051",
+        "query": "The payment machine at our store isn't working and customers can't pay.",
+        "query_type": "ambiguous_answerable",
+        "domain": "Technical",
+        "relevant_document_ids": [
+          "KB-TECH-001"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.555747,
+        "top1_document_id": "KB-TECH-001",
+        "top1_domain": "Technical",
+        "top1_score": 0.555747,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q052",
+        "query": "I see a weird charge I didn't make, could it be a renewal?",
+        "query_type": "ambiguous_answerable",
+        "domain": "Billing",
+        "relevant_document_ids": [
+          "KB-BILL-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.516984,
+        "top1_document_id": "KB-BILL-002",
+        "top1_domain": "Billing",
+        "top1_score": 0.516984,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q053",
+        "query": "Something is wrong with my access and I can't get in.",
+        "query_type": "ambiguous_answerable",
+        "domain": "Account",
+        "relevant_document_ids": [
+          "KB-ACCT-001",
+          "KB-ACCT-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.279429,
+        "top1_document_id": "KB-ACCT-001",
+        "top1_domain": "Account",
+        "top1_score": 0.279429,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q054",
+        "query": "I'm not sure which option is best for my small business.",
+        "query_type": "ambiguous_answerable",
+        "domain": "General",
+        "relevant_document_ids": [
+          "KB-GEN-002"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.460258,
+        "top1_document_id": "KB-GEN-002",
+        "top1_domain": "General",
+        "top1_score": 0.460258,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      {
+        "query_id": "RAG-Q055",
+        "query": "My order hasn't arrived and I'm still waiting.",
+        "query_type": "ambiguous_answerable",
+        "domain": "Service",
+        "relevant_document_ids": [
+          "KB-SERV-003"
+        ],
+        "first_relevant_rank": 1,
+        "first_relevant_score": 0.358857,
+        "top1_document_id": "KB-SERV-003",
+        "top1_domain": "Service",
+        "top1_score": 0.358857,
+        "mrr": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    ]
+  },
+  "paired_statistics": {
+    "n_paired_queries": 55,
+    "n_bootstrap": 2000,
+    "seed": 42,
+    "win_tie_loss": {
+      "recall@1": {
+        "semantic_wins": 7,
+        "ties": 45,
+        "tfidf_wins": 3
+      },
+      "mrr": {
+        "semantic_wins": 7,
+        "ties": 45,
+        "tfidf_wins": 3
+      }
+    },
+    "bootstrap_ci95": {
+      "recall@1": {
+        "tfidf_ci95": [
+          0.7636,
+          0.9455
+        ],
+        "semantic_ci95": [
+          0.8545,
+          0.9818
+        ],
+        "diff_mean": 0.0727,
+        "diff_ci95": [
+          -0.0364,
+          0.1818
+        ],
+        "statistically_significant_95": false
+      },
+      "recall@3": {
+        "tfidf_ci95": [
+          0.9091,
+          1.0
+        ],
+        "semantic_ci95": [
+          1.0,
+          1.0
+        ],
+        "diff_mean": 0.0364,
+        "diff_ci95": [
+          0.0,
+          0.0909
+        ],
+        "statistically_significant_95": false
+      },
+      "recall@5": {
+        "tfidf_ci95": [
+          0.9091,
+          1.0
+        ],
+        "semantic_ci95": [
+          1.0,
+          1.0
+        ],
+        "diff_mean": 0.0364,
+        "diff_ci95": [
+          0.0,
+          0.0909
+        ],
+        "statistically_significant_95": false
+      },
+      "mrr": {
+        "tfidf_ci95": [
+          0.8392,
+          0.9636
+        ],
+        "semantic_ci95": [
+          0.9152,
+          0.9909
+        ],
+        "diff_mean": 0.0516,
+        "diff_ci95": [
+          -0.0182,
+          0.1287
+        ],
+        "statistically_significant_95": false
+      }
+    }
+  },
+  "pipeline_diagnostic": {
+    "tfidf_pipeline": {
+      "total_cases": 60,
+      "status_counts": {
+        "ANSWERED": 23,
+        "ABSTAINED": 34,
+        "ESCALATED": 3
+      },
+      "expected_answer_cases": 55,
+      "expected_non_answer_cases": 5,
+      "correct_answers": 23,
+      "correct_abstentions": 5,
+      "incorrect_answers": 0,
+      "incorrect_abstentions": 32,
+      "citation_validity": 1.0,
+      "total_citations": 24,
+      "valid_citations": 24,
+      "unsupported_claim_count": 0,
+      "avg_latency_ms": 1.5798,
+      "failures": [
+        {
+          "query_id": "RAG-Q006",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ESCALATED",
+          "reason": "ambiguous_or_conflicting_evidence",
+          "query": "How long does it take to receive a refund?"
+        },
+        {
+          "query_id": "RAG-Q016",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "I cannot remember my login credentials and need to get back in."
+        },
+        {
+          "query_id": "RAG-Q017",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "Why am I blocked from signing in after typing the wrong code?"
+        },
+        {
+          "query_id": "RAG-Q018",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "I need to switch the inbox tied to my profile and set up two-step verification."
+        },
+        {
+          "query_id": "RAG-Q020",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Someone used my card for a purchase I never authorized."
+        },
+        {
+          "query_id": "RAG-Q022",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "I need PDF copies of last year's statements with our company tax number."
+        },
+        {
+          "query_id": "RAG-Q023",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Which package fits a growing team handling around a thousand requests monthly?"
+        },
+        {
+          "query_id": "RAG-Q024",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "What is the expected wait time before an agent replies to a medium ticket?"
+        },
+        {
+          "query_id": "RAG-Q025",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "Please end my membership so I am not billed again next cycle."
+        },
+        {
+          "query_id": "RAG-Q026",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "If I move to a lower tier today, when do I lose the extra tools?"
+        },
+        {
+          "query_id": "RAG-Q027",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "The courier says my box arrived, yet nothing is at my front door."
+        },
+        {
+          "query_id": "RAG-Q028",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "I paid hours ago, but the new workspace still says pending."
+        },
+        {
+          "query_id": "RAG-Q029",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "The software closes immediately every time I double-click the icon."
+        },
+        {
+          "query_id": "RAG-Q030",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "Our records vanished after the app froze and won't sync."
+        },
+        {
+          "query_id": "RAG-Q031",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "I cant remmember my passwrod and cant loggin to my accout."
+        },
+        {
+          "query_id": "RAG-Q032",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "My accnt is lokced out becuz of wrong pass attempts."
+        },
+        {
+          "query_id": "RAG-Q033",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "I was chargd twise for my subscrption pls refnd."
+        },
+        {
+          "query_id": "RAG-Q034",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "Need my invoce pdf and recipt for last month."
+        },
+        {
+          "query_id": "RAG-Q035",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "POS termnal stoped workng cant proces card paymnts."
+        },
+        {
+          "query_id": "RAG-Q036",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Softwre crashs on strtup wont open."
+        },
+        {
+          "query_id": "RAG-Q037",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Cancle my servce and stop renwal."
+        },
+        {
+          "query_id": "RAG-Q038",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Wich prodct tier is bst for a small shop?"
+        },
+        {
+          "query_id": "RAG-Q042",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "wifi disconnects"
+        },
+        {
+          "query_id": "RAG-Q046",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "I was charged twice and now I am also locked out of my account."
+        },
+        {
+          "query_id": "RAG-Q047",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ESCALATED",
+          "reason": "ambiguous_or_conflicting_evidence",
+          "query": "I want to cancel my subscription because I was billed twice."
+        },
+        {
+          "query_id": "RAG-Q048",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "The app crashed and I lost my data, plus my POS terminal is down."
+        },
+        {
+          "query_id": "RAG-Q049",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "I forgot my password and also need to update my account email."
+        },
+        {
+          "query_id": "RAG-Q050",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "My hardware shipment is delayed and my service activation is still pending."
+        },
+        {
+          "query_id": "RAG-Q051",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "The payment machine at our store isn't working and customers can't pay."
+        },
+        {
+          "query_id": "RAG-Q052",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "I see a weird charge I didn't make, could it be a renewal?"
+        },
+        {
+          "query_id": "RAG-Q053",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Something is wrong with my access and I can't get in."
+        },
+        {
+          "query_id": "RAG-Q055",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "My order hasn't arrived and I'm still waiting."
+        }
+      ]
+    },
+    "semantic_pipeline": {
+      "total_cases": 60,
+      "status_counts": {
+        "ANSWERED": 24,
+        "ABSTAINED": 34,
+        "ESCALATED": 2
+      },
+      "expected_answer_cases": 55,
+      "expected_non_answer_cases": 5,
+      "correct_answers": 24,
+      "correct_abstentions": 5,
+      "incorrect_answers": 0,
+      "incorrect_abstentions": 31,
+      "citation_validity": 1.0,
+      "total_citations": 26,
+      "valid_citations": 26,
+      "unsupported_claim_count": 0,
+      "avg_latency_ms": 17.4657,
+      "failures": [
+        {
+          "query_id": "RAG-Q006",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "How long does it take to receive a refund?"
+        },
+        {
+          "query_id": "RAG-Q016",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "I cannot remember my login credentials and need to get back in."
+        },
+        {
+          "query_id": "RAG-Q017",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "Why am I blocked from signing in after typing the wrong code?"
+        },
+        {
+          "query_id": "RAG-Q018",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "I need to switch the inbox tied to my profile and set up two-step verification."
+        },
+        {
+          "query_id": "RAG-Q020",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Someone used my card for a purchase I never authorized."
+        },
+        {
+          "query_id": "RAG-Q022",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "I need PDF copies of last year's statements with our company tax number."
+        },
+        {
+          "query_id": "RAG-Q023",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Which package fits a growing team handling around a thousand requests monthly?"
+        },
+        {
+          "query_id": "RAG-Q024",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "What is the expected wait time before an agent replies to a medium ticket?"
+        },
+        {
+          "query_id": "RAG-Q025",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "Please end my membership so I am not billed again next cycle."
+        },
+        {
+          "query_id": "RAG-Q026",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "If I move to a lower tier today, when do I lose the extra tools?"
+        },
+        {
+          "query_id": "RAG-Q027",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "The courier says my box arrived, yet nothing is at my front door."
+        },
+        {
+          "query_id": "RAG-Q028",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "I paid hours ago, but the new workspace still says pending."
+        },
+        {
+          "query_id": "RAG-Q029",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "The software closes immediately every time I double-click the icon."
+        },
+        {
+          "query_id": "RAG-Q030",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "Our records vanished after the app froze and won't sync."
+        },
+        {
+          "query_id": "RAG-Q031",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "I cant remmember my passwrod and cant loggin to my accout."
+        },
+        {
+          "query_id": "RAG-Q032",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "My accnt is lokced out becuz of wrong pass attempts."
+        },
+        {
+          "query_id": "RAG-Q033",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_retrieval_signal",
+          "query": "I was chargd twise for my subscrption pls refnd."
+        },
+        {
+          "query_id": "RAG-Q034",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "Need my invoce pdf and recipt for last month."
+        },
+        {
+          "query_id": "RAG-Q035",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "POS termnal stoped workng cant proces card paymnts."
+        },
+        {
+          "query_id": "RAG-Q036",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Softwre crashs on strtup wont open."
+        },
+        {
+          "query_id": "RAG-Q037",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Cancle my servce and stop renwal."
+        },
+        {
+          "query_id": "RAG-Q038",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Wich prodct tier is bst for a small shop?"
+        },
+        {
+          "query_id": "RAG-Q042",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "wifi disconnects"
+        },
+        {
+          "query_id": "RAG-Q046",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ESCALATED",
+          "reason": "ambiguous_or_conflicting_evidence",
+          "query": "I was charged twice and now I am also locked out of my account."
+        },
+        {
+          "query_id": "RAG-Q047",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "I want to cancel my subscription because I was billed twice."
+        },
+        {
+          "query_id": "RAG-Q048",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ESCALATED",
+          "reason": "ambiguous_or_conflicting_evidence",
+          "query": "The app crashed and I lost my data, plus my POS terminal is down."
+        },
+        {
+          "query_id": "RAG-Q050",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "insufficient_concept_coverage",
+          "query": "My hardware shipment is delayed and my service activation is still pending."
+        },
+        {
+          "query_id": "RAG-Q051",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "The payment machine at our store isn't working and customers can't pay."
+        },
+        {
+          "query_id": "RAG-Q052",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "I see a weird charge I didn't make, could it be a renewal?"
+        },
+        {
+          "query_id": "RAG-Q053",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "Something is wrong with my access and I can't get in."
+        },
+        {
+          "query_id": "RAG-Q055",
+          "type": "incorrect_abstention",
+          "expected": "ANSWERED",
+          "actual": "ABSTAINED",
+          "reason": "unsupported_concepts_oov",
+          "query": "My order hasn't arrived and I'm still waiting."
+        }
+      ]
+    }
+  }
+}
