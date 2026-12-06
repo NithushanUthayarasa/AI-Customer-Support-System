@@ -1,0 +1,108 @@
+# Customer Support Intelligence & RAG Resolution API Documentation
+
+## 1. Starting the FastAPI Application
+
+From the repository root using the project virtual environment (`.venv`):
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+```
+
+- **Base URL:** `http://127.0.0.1:8000`
+- **Interactive OpenAPI Docs:** `http://127.0.0.1:8000/docs` (`GET /openapi.json`)
+- **External API Keys:** None required. All ML models and the default TF-IDF RAG pipeline run locally.
+
+---
+
+## 2. Available Endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/health` | Application, ML, and RAG readiness check |
+| `POST` | `/api/v1/classify` | ML Intent, Sentiment, and Priority predictions |
+| `POST` | `/api/v1/decision` | Deterministic Decision Engine routing & escalation |
+| `POST` | `/api/v1/resolve` | Grounded RAG resolution with verifiable citations |
+| `POST` | `/api/v1/tickets/process` | Unified classification + decision + RAG + audit logging |
+
+---
+
+## 3. Validation Rules & HTTP Status Codes
+
+- **Strict Extra-Field Rejection (`extra="forbid"`):** Unknown fields (such as client-supplied `ml_predictions` or `retrieval_backend`) return `422`.
+- **Field Constraints:**
+  - `subject`: `str`, optional (default `""`), max `300` chars.
+  - `description`: `str`, required, `1–5000` chars, must not be empty or whitespace-only.
+  - `query` (`/api/v1/resolve`): `str`, required, `1–2000` chars, must not be empty or whitespace-only.
+  - `ticket_id` (`/api/v1/tickets/process`): `str | None`, optional, max `100` chars.
+- **HTTP Status Codes:**
+  - `200 OK`: Successful execution (including valid `ABSTAINED` and `ESCALATED` RAG outcomes).
+  - `422 Unprocessable Entity`: Invalid or missing fields, whitespace-only text, or disallowed extra fields.
+  - `503 Service Unavailable`: Required ML or RAG subsystem failed startup initialization (`{"error": "service_unavailable", ...}`).
+  - `500 Internal Server Error`: Sanitized unexpected error (`{"error": "internal_server_error", "detail": "An unexpected error occurred."}` — no paths or tracebacks).
+
+---
+
+## 4. Endpoint Details & Examples
+
+### `GET /health`
+Returns `200 OK` when `app_ready`, `ml_ready`, and `rag_ready` are all `true`, or `503 Service Unavailable` (`status: "degraded"`) if any subsystem failed initialization.
+
+```json
+{
+  "status": "ok",
+  "app_ready": true,
+  "ml_ready": true,
+  "rag_ready": true,
+  "rag_backend": "tfidf",
+  "kb_document_count": 18,
+  "version": "1.0.0"
+}
+```
+
+### `POST /api/v1/classify`
+**Request:**
+```json
+{
+  "subject": "Password reset help",
+  "description": "I forgot my password and cannot sign in to my account."
+}
+```
+**Response (`ClassifyResponse`):**
+```json
+{
+  "intent": {"label": "Account", "confidence": 0.9984},
+  "sentiment": {"label": "Negative", "score": 0.0223, "score_type": "decision_function_margin"},
+  "priority": {"label": "Low", "confidence": 0.2866, "supporting_only": true}
+}
+```
+- **Score Interpretation:** `intent.confidence` and `priority.confidence` are `LogisticRegression` max class probabilities. `sentiment.score` is a `LinearSVC` `decision_function` margin (not a calibrated probability). `priority.supporting_only` is always `true`.
+
+### `POST /api/v1/decision`
+**Request:** Same `subject` / `description` schema (`DecisionRequest`).
+**Response (`DecisionResponse`):** Returns all `DecisionOutput` fields (`operational_priority`, `routing_team`, `escalation_required`, `escalation_level`, `needs_review`, `secondary_intents`, `recommended_action`, `decision_reason`, `decision_source`, `ml_supporting_summary`).
+- **Operational Routing & Escalation:** Deterministic business rules (e.g., `critical_outage` -> `Critical` / `Immediate Human Escalation` / `Technical Support`; `financial_risk` -> `High` / `Human Review` / `Finance`) take precedence over ML predictions.
+
+### `POST /api/v1/resolve`
+**Request:**
+```json
+{"query": "How long does a password reset link remain valid?"}
+```
+**Response (`ResolveResponse`):** Returns all 13 `RAGPipelineResult` fields (`query`, `normalized_query`, `retrieved_documents`, `evidence_decision`, `status`, `response`, `citations`, `used_document_ids`, `grounding_confidence`, `supported_claims`, `unsupported_claims`, `abstention_reason`, `latency_ms`).
+- **RAG Outcomes:**
+  - `ANSWERED`: Grounded response with verifiable KB `citations` (`document_id`, `document_title`, `source`).
+  - `ABSTAINED`: Insufficient or out-of-vocabulary evidence; `citations` and `used_document_ids` are `[]`.
+  - `ESCALATED`: Ambiguous or conflicting evidence across competing documents; `citations` and `used_document_ids` are `[]`.
+
+### `POST /api/v1/tickets/process`
+**Request:** `subject`, `description`, optional `ticket_id`, and optional `X-Request-ID` header.
+**Response (`TicketProcessResponse`):** Combines `ticket_id`, `correlation_id`, `classification`, `decision`, `resolution`, and `processing_latency_ms`.
+
+---
+
+## 5. Audit Logging & Known Limitations
+
+- **Audit Logging (`POST /api/v1/tickets/process`):** Emits PII-free structured JSON `AuditEvent` records to Python logger `api.audit` and a process-local `deque(maxlen=500)`. Raw `subject`, `description`, `query`, names, emails, secrets, and tracebacks are never logged.
+- **Known Limitations:**
+  1. Audit storage is in-memory + standard logger (not persistent, distributed, or tamper-proof).
+  2. RAG uses the deterministic TF-IDF baseline over an 18-document internal KB (`SemanticRetriever` is experimental and not loaded by default).
+  3. Grounded generation is extractive/template-based without an external LLM.
