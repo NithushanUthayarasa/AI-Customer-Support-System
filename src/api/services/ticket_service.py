@@ -8,6 +8,7 @@ from typing import Any
 
 from src.api.services.audit_logger import AuditEvent, AuditLogger
 from src.api.services.decision_service import DecisionService
+from src.api.services.history_store import TicketHistoryStore
 from src.api.services.rag_service import RAGService
 
 
@@ -19,10 +20,12 @@ class TicketService:
         decision_service: DecisionService,
         rag_service: RAGService,
         audit_logger: AuditLogger,
+        history_store: TicketHistoryStore | None = None,
     ) -> None:
         self.decision_service = decision_service
         self.rag_service = rag_service
         self.audit_logger = audit_logger
+        self.history_store = history_store
 
     def process_ticket(
         self,
@@ -85,6 +88,15 @@ class TicketService:
             processing_latency_ms=total_ms,
         )
         self.audit_logger.record(audit_event)
+
+        # 5. Persist PII-free outcome for dashboard analytics (never break ticket processing)
+        if self.history_store is not None:
+            try:
+                store_record = audit_event.to_dict()
+                store_record["ticket_id"] = ticket_id
+                self.history_store.insert_outcome(store_record)
+            except Exception:
+                pass
 
         return {
             "ticket_id": ticket_id,

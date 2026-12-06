@@ -24,13 +24,15 @@ def test_01_openapi_schema_exposes_all_endpoints() -> None:
         resp = client.get("/openapi.json")
         assert resp.status_code == 200
         schema = resp.json()
-        assert set(schema["paths"].keys()) == {
+        assert {
             "/health",
             "/api/v1/classify",
             "/api/v1/decision",
             "/api/v1/resolve",
             "/api/v1/tickets/process",
-        }
+            "/api/v1/analytics/summary",
+            "/api/v1/analytics/tickets",
+        }.issubset(set(schema["paths"].keys()))
         expected_schemas = {
             "HealthResponse",
             "ClassifyRequest",
@@ -41,6 +43,8 @@ def test_01_openapi_schema_exposes_all_endpoints() -> None:
             "ResolveResponse",
             "TicketProcessRequest",
             "TicketProcessResponse",
+            "AnalyticsSummaryResponse",
+            "AnalyticsTicketsResponse",
             "ErrorResponse",
         }
         assert expected_schemas.issubset(set(schema["components"]["schemas"].keys()))

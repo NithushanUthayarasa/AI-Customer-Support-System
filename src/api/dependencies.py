@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from fastapi import Depends, Request
 
+from src.api.services.analytics_service import AnalyticsService
 from src.api.services.audit_logger import AuditLogger
 from src.api.services.decision_service import DecisionService
+from src.api.services.history_store import HistoryStoreUnavailableError, TicketHistoryStore
 from src.api.services.model_registry import ModelRegistry, ServiceNotReadyError
 from src.api.services.rag_service import RAGService
 from src.api.services.ticket_service import TicketService
@@ -60,14 +62,39 @@ def get_audit_logger(request: Request) -> AuditLogger:
     return audit_logger
 
 
+def get_history_store_optional(request: Request) -> TicketHistoryStore | None:
+    """Return initialized TicketHistoryStore if available, else None."""
+    store = getattr(request.app.state, "history_store", None)
+    if store is not None and getattr(store, "is_ready", False):
+        return store
+    return None
+
+
+def get_history_store(request: Request) -> TicketHistoryStore:
+    """Return initialized TicketHistoryStore or raise HistoryStoreUnavailableError (503)."""
+    store = getattr(request.app.state, "history_store", None)
+    if store is None or not getattr(store, "is_ready", False):
+        raise HistoryStoreUnavailableError("Ticket history store is not ready.")
+    return store
+
+
+def get_analytics_service(
+    history_store: TicketHistoryStore = Depends(get_history_store),
+) -> AnalyticsService:
+    """Provide AnalyticsService backed by the initialized TicketHistoryStore."""
+    return AnalyticsService(history_store=history_store)
+
+
 def get_ticket_service(
     decision_service: DecisionService = Depends(get_decision_service),
     rag_service: RAGService = Depends(get_rag_service),
     audit_logger: AuditLogger = Depends(get_audit_logger),
+    history_store: TicketHistoryStore | None = Depends(get_history_store_optional),
 ) -> TicketService:
-    """Provide TicketService requiring both ML and RAG subsystems to be ready."""
+    """Provide TicketService requiring ML and RAG readiness, with optional history store."""
     return TicketService(
         decision_service=decision_service,
         rag_service=rag_service,
         audit_logger=audit_logger,
+        history_store=history_store,
     )

@@ -1,5 +1,10 @@
 """Pydantic schemas for the FastAPI layer."""
 
+from src.api.schemas.analytics import (
+    AnalyticsSummaryResponse,
+    AnalyticsTicketsResponse,
+    TicketHistoryRecord,
+)
 from src.api.schemas.classification import (
     ClassifyRequest,
     ClassifyResponse,
@@ -19,6 +24,8 @@ from src.api.schemas.rag import (
 from src.api.schemas.ticket import TicketProcessRequest, TicketProcessResponse
 
 __all__ = [
+    "AnalyticsSummaryResponse",
+    "AnalyticsTicketsResponse",
     "CitationSchema",
     "ClassifyRequest",
     "ClassifyResponse",
@@ -33,6 +40,7 @@ __all__ = [
     "RetrievedDocumentSchema",
     "SentimentPrediction",
     "SupportedClaimSchema",
+    "TicketHistoryRecord",
     "TicketProcessRequest",
     "TicketProcessResponse",
 ]

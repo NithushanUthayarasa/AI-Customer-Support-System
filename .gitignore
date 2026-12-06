@@ -47,6 +47,7 @@ models/
 # Local runtime data
 data/processed/
 data/splits/
+data/runtime/
 
 # Raw customer data
 raw/
