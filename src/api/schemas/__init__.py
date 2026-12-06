@@ -16,6 +16,7 @@ from src.api.schemas.rag import (
     RetrievedDocumentSchema,
     SupportedClaimSchema,
 )
+from src.api.schemas.ticket import TicketProcessRequest, TicketProcessResponse
 
 __all__ = [
     "CitationSchema",
@@ -32,4 +33,6 @@ __all__ = [
     "RetrievedDocumentSchema",
     "SentimentPrediction",
     "SupportedClaimSchema",
+    "TicketProcessRequest",
+    "TicketProcessResponse",
 ]

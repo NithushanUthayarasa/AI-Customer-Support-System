@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from fastapi import Depends, Request
 
+from src.api.services.audit_logger import AuditLogger
 from src.api.services.decision_service import DecisionService
 from src.api.services.model_registry import ModelRegistry, ServiceNotReadyError
 from src.api.services.rag_service import RAGService
+from src.api.services.ticket_service import TicketService
 from src.decision.decision_engine import DecisionEngine
 from src.rag.pipeline import RAGPipeline
 
@@ -47,3 +49,25 @@ def get_rag_service(
 ) -> RAGService:
     """Provide RAGService backed by the initialized RAGPipeline."""
     return RAGService(rag_pipeline=pipeline)
+
+
+def get_audit_logger(request: Request) -> AuditLogger:
+    """Return the application AuditLogger from app.state (or fallback instance)."""
+    audit_logger = getattr(request.app.state, "audit_logger", None)
+    if audit_logger is None:
+        audit_logger = AuditLogger()
+        request.app.state.audit_logger = audit_logger
+    return audit_logger
+
+
+def get_ticket_service(
+    decision_service: DecisionService = Depends(get_decision_service),
+    rag_service: RAGService = Depends(get_rag_service),
+    audit_logger: AuditLogger = Depends(get_audit_logger),
+) -> TicketService:
+    """Provide TicketService requiring both ML and RAG subsystems to be ready."""
+    return TicketService(
+        decision_service=decision_service,
+        rag_service=rag_service,
+        audit_logger=audit_logger,
+    )

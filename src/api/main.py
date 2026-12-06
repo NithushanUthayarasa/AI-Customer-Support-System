@@ -14,7 +14,9 @@ from src.api.routes.classify import router as classify_router
 from src.api.routes.decision import router as decision_router
 from src.api.routes.health import router as health_router
 from src.api.routes.resolve import router as resolve_router
+from src.api.routes.tickets import router as tickets_router
 from src.api.schemas.common import ErrorResponse
+from src.api.services.audit_logger import AuditLogger
 from src.api.services.model_registry import ModelRegistry, ServiceNotReadyError
 
 logger = logging.getLogger(__name__)
@@ -31,6 +33,7 @@ def create_app(
         active_registry = registry or ModelRegistry(settings=settings)
         active_registry.initialize()
         application.state.registry = active_registry
+        application.state.audit_logger = AuditLogger()
         yield
 
     application = FastAPI(
@@ -70,6 +73,7 @@ def create_app(
     application.include_router(classify_router)
     application.include_router(decision_router)
     application.include_router(resolve_router)
+    application.include_router(tickets_router)
     return application
 
 
