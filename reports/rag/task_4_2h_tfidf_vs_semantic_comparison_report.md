@@ -142,9 +142,21 @@ Because `n = 55` is small and `45 / 55` queries tie, universal superiority canno
 
 ---
 
-## 13. Final Recommendation
+## 13. Final Production Decision
 
-**Consider a Hybrid Approach (TF-IDF + Semantic Reciprocal Rank Fusion) for a future task, while retaining TF-IDF as the default fast baseline.**
+- **Default Production Retriever:** **TF-IDF (`src/rag/retriever.py`) remains the default production retriever** (`RAGPipeline` defaults to `retrieval_backend="tfidf"`).
+- **Experimental Alternative Retained:** **Semantic retrieval (`src/rag/semantic_retriever.py`) remains available as an experimental alternative** (`retrieval_backend="semantic"`), is **not deleted**, and **must not be loaded by default**.
 
-- **Why not replace TF-IDF outright?** TF-IDF is ~12× faster (`0.67 ms` vs `8.00 ms`), requires ~6.6 ms build vs ~6.76 s model load, has zero heavy runtime dependencies, and outperformed Semantic on `Billing` (`1.0000` vs `0.8667`), `General` (`0.8571` vs `0.7143`), and `multi_complaint` (`1.0000` vs `0.8000`).
-- **Why not discard Semantic?** Semantic achieved `100%` Recall@3/5 (vs `96.36%`), `0.9273` Recall@1 (vs `0.8545`), and eliminated TF-IDF's `Service` paraphrase blind spots (`1.0000` vs `0.5455`). Combining both signals (hybrid retrieval + semantic-aware evidence sufficiency) is the strongest path forward.
+### Rationale Based on Measured Findings
+
+1. **Performance vs. Latency Trade-Off:**
+   - TF-IDF achieved `Recall@5 = 0.9636` (`Recall@1 = 0.8545`, `MRR = 0.9060`) at **`0.6666 ms` (~0.67 ms)** warm mean query latency (`6.58 ms` build time, zero heavy ML dependencies).
+   - Semantic retrieval achieved `Recall@5 = 1.0000` (`Recall@1 = 0.9273`, `MRR = 0.9576`) at **`8.0008 ms` (~8.00 ms)** warm mean query latency (~12× slower, plus `6762.10 ms` / ~6.76 s model load and FAISS index build).
+   - Semantic retrieval improved `paraphrase` (`0.9333` vs `0.8000`), `ambiguous_answerable` (`1.0000` vs `0.6000`), and `Service` (`1.0000` vs `0.5455`), whereas TF-IDF outperformed Semantic on `Billing` (`1.0000` vs `0.8667`), `General` (`0.8571` vs `0.7143`), and `multi_complaint` (`1.0000` vs `0.8000`).
+2. **Lack of Statistically Conclusive Overall Superiority:**
+   - Across the `55` answerable queries (`45` ties, `7` Semantic wins, `3` TF-IDF wins), paired bootstrap 95% confidence intervals of `(Semantic − TF-IDF)` include `0` for `Recall@1` (`[-0.0364, +0.1818]`), `Recall@3` (`[0.0000, +0.0909]`), `Recall@5` (`[0.0000, +0.0909]`), and `MRR` (`[-0.0182, +0.1287]`). Statistical superiority of semantic retrieval was **not established** on this benchmark.
+3. **Retrieval Similarity vs. Evidence Sufficiency vs. Final Answer Correctness:**
+   - High cosine similarity does not establish evidence sufficiency or final answer correctness: all `5` unsupported queries returned positive scores in both systems (`0.0868–0.1837` TF-IDF; `0.3255–0.4060` Semantic).
+   - In the end-to-end pipeline diagnostic (`n=60`), frozen Task 4.2D `EvidenceAssessor` and Task 4.2E `GroundedGenerator` kept incorrect answers at `0` on both backends (`23` `ANSWERED` for TF-IDF vs `24` `ANSWERED` for Semantic), showing that retrieval rank improvements alone do not bypass evidence-sufficiency gating.
+4. **Practical Selection (Not Universal Superiority):**
+   - TF-IDF is **not** claimed to be universally superior to dense semantic retrieval. Rather, given the current 18-document KB, comparable statistical accuracy, ~12× lower warm latency, zero model-startup overhead, and full offline determinism, **retaining TF-IDF as the default production retriever while keeping semantic retrieval as an explicit experimental option** is the practical engineering choice for this project's current requirements.
