@@ -2,20 +2,24 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
+
+import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import src.rag.evaluation as evaluation_module
 from src.rag.evaluation import (
     DEFAULT_EVAL_PATH,
-    DEFAULT_METRICS_PATH,
     DEFAULT_REPORT_PATH,
     compute_mrr,
     compute_recall_at_k,
     load_retrieval_eval,
+    run_task_4_2b,
 )
 from src.rag.retriever import TFIDFRetriever
 
@@ -71,7 +75,27 @@ def test_recall_mrr_and_positive_evidence_math() -> None:
     assert compute_mrr(mock_ranked, rel) == 0.5
 
 
-def test_evaluation_outputs_exist() -> None:
-    """Verify metrics JSON and Task 4.2B report exist."""
-    assert DEFAULT_METRICS_PATH.exists()
+def test_evaluation_outputs_exist(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verify frozen Task 4.2B report exists and evaluation pipeline generates valid metrics JSON."""
     assert DEFAULT_REPORT_PATH.exists()
+
+    tmp_metrics_path = tmp_path / "retrieval_metrics.json"
+    tmp_report_path = tmp_path / "task_4_2b_retriever_evaluation_report.md"
+    monkeypatch.setattr(evaluation_module, "DEFAULT_METRICS_PATH", tmp_metrics_path)
+    monkeypatch.setattr(evaluation_module, "DEFAULT_REPORT_PATH", tmp_report_path)
+
+    metrics = run_task_4_2b()
+
+    assert tmp_metrics_path.exists()
+    assert tmp_report_path.exists()
+
+    written = json.loads(tmp_metrics_path.read_text(encoding="utf-8"))
+    assert written == metrics
+    assert written["kb_documents"] == 18
+    assert written["total_queries"] == 60
+    assert written["answerable_count"] == 55
+    assert written["unsupported_count"] == 5
+    overall = written["overall_answerable_metrics"]
+    assert {"recall@1", "recall@3", "recall@5", "mrr"}.issubset(overall.keys())
+    assert overall["recall@1"] >= 0.80
+    assert overall["mrr"] >= 0.85
