@@ -1,58 +1,99 @@
 # AI-Powered Customer Support Intelligence & Ticket Resolution System
 
-An end-to-end customer support triage and grounded resolution system combining classical NLP classification, deterministic business-rule decision routing, and a citation-verified Retrieval-Augmented Generation (RAG) pipeline.
+An end-to-end customer support triage, operational routing, citation-verified RAG resolution, FastAPI service, and Streamlit intelligence dashboard system.
 
-## Overview
+## Architecture & Components
 
-The system processes incoming customer support tickets through three core stages:
-
-1. **Data Preparation & ML Triage (`src/data/`, `src/labeling/`, `src/models/`):**
-   - Validates and samples customer support ticket data with PII and feature-leakage safeguards.
-   - Predicts ticket **Intent** (`Billing`, `Technical`, `Account`, `Service`, `General`), **Sentiment** (`Positive`, `Neutral`, `Negative`), and **Priority** (`Low`, `Medium`, `High`, `Critical`) using TF-IDF + linear classifiers.
+1. **ML Classification (`src/ml/`, `src/models/`, `models/`):**
+   - Trained classifiers on a leakage-safe grouped split (`4,000` sampled tickets: `2,799` train / `601` validation / `600` test, `random_state=42`):
+     - **Intent (`LogisticRegression` + Word TF-IDF 1–2):** `Billing`, `Technical`, `Account`, `Service`, `General`
+     - **Sentiment (`LinearSVC` + Char TF-IDF 3–5):** `Positive`, `Neutral`, `Negative`
+     - **Priority (`LogisticRegression` + Word TF-IDF 1–2):** `Low`, `Medium`, `High`, `Critical` (**supporting-only**, non-authoritative)
 2. **Decision Engine (`src/decision/`):**
-   - Applies deterministic routing and escalation rules on top of ML predictions.
-3. **Grounded RAG Resolution Pipeline (`src/rag/`):**
-   - **Knowledge Base (`knowledge_base.py`, `schemas.py`):** 18 structured internal support articles across 5 domains.
-   - **Retriever (`retriever.py`):** Deterministic TF-IDF + cosine similarity ranking.
-   - **Evidence Sufficiency (`evidence.py`):** Multi-signal abstention and escalation gate (`ANSWER`, `ABSTAIN`, `ESCALATE`).
-   - **Grounded Generator (`generator.py`):** Evidence-gated response generation with claim and citation validation.
-   - **Pipeline (`pipeline.py`):** Unified `RAGPipeline.resolve(query)` interface with zero external API or LLM key dependencies.
+   - Applies deterministic business rules on top of ML signals (`critical_outage`, `financial_risk`, `prolonged_unresolved`, `service_cancellation`, `general_info`) to assign `operational_priority` (`Low`, `Medium`, `High`, `Critical`), `routing_team` (`Billing -> Finance`, `Technical -> Technical Support`, `Account -> Account Support`, `Service -> Service Operations`, `General -> Customer Support`), `escalation_required`, `escalation_level`, `needs_review`, and `escalation_reason_type` (`BUSINESS_ESCALATION`, `ML_CONFIDENCE_REVIEW`, `NONE`).
+3. **Grounded RAG Pipeline (`src/rag/`, `data/knowledge_base/`):**
+   - **Knowledge Base:** 18 structured internal support articles across 5 domains.
+   - **Production/Default Retriever:** Deterministic TF-IDF + cosine similarity (`Recall@1 = 0.8545`, `MRR = 0.9060`).
+   - **Experimental Retriever:** `all-MiniLM-L6-v2` + FAISS `IndexFlatIP` (`Recall@1 = 0.9273`, `MRR = 0.9576`, not loaded by default).
+   - **Evidence Gate & Grounded Generator:** Enforces `ANSWERED`, `ABSTAINED`, and `ESCALATED` outcomes with lexical/numeric claim grounding and verifiable citations.
+4. **FastAPI Backend & PII-Free SQLite History (`src/api/`):**
+   - Exposes 7 endpoints (`/health`, `/api/v1/classify`, `/api/v1/decision`, `/api/v1/resolve`, `/api/v1/tickets/process`, `/api/v1/analytics/summary`, `/api/v1/analytics/tickets`) — see [docs/api.md](docs/api.md).
+   - Persists strictly PII-free ticket outcomes in `data/runtime/ticket_history.db` (idempotent by `correlation_id`; never stores raw `subject`, `description`, `query`, names, or emails).
+5. **Streamlit Dashboard (`src/dashboard/`):**
+   - 5-tab frontend (`Overview`, `Classification Analytics`, `Routing & Escalation`, `RAG Analytics`, `Ticket Processing`) communicating with FastAPI over HTTP (`DASHBOARD_API_BASE_URL`, default `http://127.0.0.1:8000`) and loading static offline evaluation artifacts without duplicating ML/RAG/SQLite logic.
 
 ## Project Structure
 
 ```text
-├── data/                  # Sampled, processed, and knowledge-base evaluation datasets
-├── models/                # Trained ML model artifacts
-├── reports/               # Data quality, EDA, model, decision, and RAG evaluation reports
+├── config/                # Paths and configuration
+├── data/                  # Processed datasets, ML splits, KB, and gitignored runtime SQLite DB
+├── docs/                  # API documentation (docs/api.md)
+├── models/                # Frozen ML .joblib artifacts and metadata JSONs
+├── reports/               # ML, Decision, RAG, API, Dashboard, LLM, and Final Compliance reports
+├── scripts/               # Evaluation utilities (including scripts/evaluate_llm_baseline.py)
 ├── src/
-│   ├── data/              # Data preparation and EDA scripts
-│   ├── decision/          # Deterministic ticket routing rules
-│   ├── labeling/          # Weak labeling and label quality audits
-│   ├── models/            # Intent, sentiment, and priority training/evaluation
-│   └── rag/               # KB, TF-IDF retriever, evidence gate, grounded generator, pipeline
-└── tests/                 # Automated pytest suite
+│   ├── api/               # FastAPI app, schemas, routes, audit logger, SQLite history store
+│   ├── dashboard/         # Streamlit UI, API client, and offline evaluation loaders
+│   ├── decision/          # Deterministic routing, priority, and escalation Decision Engine
+│   ├── ml/                # Preprocessing and TF-IDF utilities
+│   ├── models/            # Training and evaluation modules
+│   └── rag/               # KB, TF-IDF/semantic retrievers, evidence gate, grounded generator
+└── tests/                 # Automated pytest suite (230 tests)
 ```
 
-## Quick Start
+## Setup & Startup
 
-Run the full automated test suite from the repository root:
+Install dependencies into `.venv`:
 
-```bash
-pytest -q
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Run RAG pipeline tests specifically:
+Start FastAPI (from project root, using offline Hugging Face cache if configured):
 
-```bash
-pytest -q tests/test_rag_knowledge_base.py tests/test_rag_retriever.py tests/test_rag_evidence.py tests/test_rag_generator.py tests/test_rag_pipeline.py
+```powershell
+$env:HF_HOME="D:\huggingface_cache"
+$env:HF_HUB_OFFLINE="1"
+.\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Example usage of the end-to-end RAG resolution pipeline:
+Start the Streamlit dashboard in a second terminal:
 
-```python
-from src.rag import RAGPipeline
-
-pipeline = RAGPipeline()
-result = pipeline.resolve("How long does a password reset link remain valid?")
-print(result.status, result.response, result.citations)
+```powershell
+$env:DASHBOARD_API_BASE_URL="http://127.0.0.1:8000"
+.\.venv\Scripts\python.exe -m streamlit run src/dashboard/app.py
 ```
+
+## Testing
+
+```powershell
+$env:HF_HOME="D:\huggingface_cache"
+$env:HF_HUB_OFFLINE="1"
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Latest verified result: **230 passed** (`0` failed, `0` skipped).
+
+## Frozen Evaluation Metrics
+
+- **ML Held-Out Test (`n = 600`):**
+  - **Intent (`LogisticRegression`):** Accuracy = `0.9967`, Macro F1 = `0.9955`
+  - **Sentiment (`LinearSVC`):** Accuracy = `0.9717`, Macro F1 = `0.8097`, Positive Recall = `0.3077`
+  - **Priority (`LogisticRegression`, supporting-only):** Macro F1 = `0.2686`
+- **RAG Retrieval (`60` queries: `55` answerable, `5` unsupported):**
+  - **TF-IDF (Production Default):** `R@1 = 0.8545`, `R@3 = 0.9636`, `R@5 = 0.9636`, `MRR = 0.9060`
+  - **Semantic MiniLM + FAISS (Experimental):** `R@1 = 0.9273`, `R@3 = 1.0000`, `R@5 = 1.0000`, `MRR = 0.9576`
+- **RAG Evidence & Generation (Held-Out):**
+  - **Evidence (`n = 40`):** Accuracy = `0.825`, False Answer Rate = `0.2174`, False Abstention Rate = `0.1176`
+  - **Generation (`n = 36`):** Grounded Response Rate = `1.0`, Citation Validity = `1.0`, Citation F1 = `0.9091`
+- **LLM Baseline Status:** **BLOCKED** (`0/600` evaluated). Evaluation harness (`scripts/evaluate_llm_baseline.py`) and mocked unit tests (`tests/test_llm_baseline.py`) are complete, but no usable local generative LLM runtime/weights are available in the environment (`Qwen/Qwen2.5-0.5B-Instruct` download incomplete).
+
+## Known Limitations
+
+1. **LLM Baseline Blocked:** Valid held-out LLM baseline comparison is unavailable until local generative LLM weights or Ollama are available.
+2. **Frozen Intent Generalization:** Non-template `General` queries (e.g., support hours) can fall back to `Technical` due to `Technical` majority class (`61.75%`) and weak-supervision training.
+3. **Low `Positive` Sentiment Recall:** `0.3077` (`79/4,000` `Positive` examples).
+4. **Supporting-Only Priority Model:** `macro_f1 = 0.2686`; operational priority is governed by Decision Engine rules.
+5. **Deterministic TF-IDF & Extractive RAG:** TF-IDF is the production default (`SemanticRetriever` is experimental); grounded generation is extractive/template-based without NLI or an external LLM.
+6. **Multi-Intent Representation:** Primary `effective_intent` is single-label (`secondary_intents` are surfaced as advisory flags).
+7. **Synthetic Runtime DB Traffic:** `data/runtime/ticket_history.db` currently contains synthetic/demo evaluation traffic rather than real production customer traffic.

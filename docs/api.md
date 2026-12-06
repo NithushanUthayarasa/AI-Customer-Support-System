@@ -1,14 +1,24 @@
 # Customer Support Intelligence & RAG Resolution API Documentation
 
-## 1. Starting the FastAPI Application
+## 1. Starting the FastAPI & Dashboard Applications
 
-From the repository root using the project virtual environment (`.venv`):
+From the repository root using the project virtual environment (`.venv`) and offline Hugging Face cache:
 
 ```powershell
+$env:HF_HOME="D:\huggingface_cache"
+$env:HF_HUB_OFFLINE="1"
 .\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-- **Base URL:** `http://127.0.0.1:8000`
+Start the Streamlit dashboard in a second terminal (communicates with FastAPI over HTTP via `DASHBOARD_API_BASE_URL`, default `http://127.0.0.1:8000`):
+
+```powershell
+$env:DASHBOARD_API_BASE_URL="http://127.0.0.1:8000"
+.\.venv\Scripts\python.exe -m streamlit run src/dashboard/app.py
+```
+
+- **FastAPI Base URL:** `http://127.0.0.1:8000`
+- **Streamlit Dashboard URL:** `http://localhost:8501`
 - **Interactive OpenAPI Docs:** `http://127.0.0.1:8000/docs` (`GET /openapi.json`)
 - **External API Keys:** None required. All ML models and the default TF-IDF RAG pipeline run locally.
 
@@ -22,7 +32,9 @@ From the repository root using the project virtual environment (`.venv`):
 | `POST` | `/api/v1/classify` | ML Intent, Sentiment, and Priority predictions |
 | `POST` | `/api/v1/decision` | Deterministic Decision Engine routing & escalation |
 | `POST` | `/api/v1/resolve` | Grounded RAG resolution with verifiable citations |
-| `POST` | `/api/v1/tickets/process` | Unified classification + decision + RAG + audit logging |
+| `POST` | `/api/v1/tickets/process` | Unified classification + decision + RAG + audit & SQLite history |
+| `GET` | `/api/v1/analytics/summary` | Aggregate PII-free runtime analytics (with canonical zero-count keys) |
+| `GET` | `/api/v1/analytics/tickets` | Recent PII-free processed ticket outcomes (`limit`, `order`) |
 
 ---
 
@@ -98,15 +110,23 @@ Returns `200 OK` when `app_ready`, `ml_ready`, and `rag_ready` are all `true`, o
   - `ESCALATED`: Ambiguous or conflicting evidence across competing documents; `citations` and `used_document_ids` are `[]`.
 
 ### `POST /api/v1/tickets/process`
-**Request:** `subject`, `description`, optional `ticket_id`, and optional `X-Request-ID` header.
+**Request:** `subject`, `description`, optional `ticket_id`, and optional `X-Correlation-ID` / `X-Request-ID` header.
 **Response (`TicketProcessResponse`):** Combines `ticket_id`, `correlation_id`, `classification`, `decision`, `resolution`, and `processing_latency_ms`.
+
+### `GET /api/v1/analytics/summary`
+**Response (`AnalyticsSummaryResponse`):** Returns `total_tickets`, canonical zero-count-preserved distributions (`intent_counts`, `sentiment_counts`, `priority_counts`, `operational_priority_counts`, `routing_team_counts`, `escalation_reason_counts`), `escalation_count`, `human_review_count`, `business_escalation_count`, `ml_confidence_review_count`, `rag_status_counts`, `citation_document_counts`, and `average_processing_latency_ms`.
+
+### `GET /api/v1/analytics/tickets`
+**Query Parameters:** `limit` (`1–200`, default `50`), `order` (`asc` or `desc`, default `desc`).
+**Response (`AnalyticsTicketsResponse`):** Returns `count` and `tickets` (`TicketHistoryRecord` list containing strictly 15 PII-free fields: `correlation_id`, `ticket_id`, `timestamp_utc`, `intent_label`, `sentiment_label`, `priority_label`, `operational_priority`, `routing_team`, `escalation_required`, `escalation_level`, `needs_review`, `escalation_reason_type`, `rag_status`, `citation_document_ids`, `processing_latency_ms`).
 
 ---
 
-## 5. Audit Logging & Known Limitations
+## 5. Audit Logging, SQLite History & Known Limitations
 
 - **Audit Logging (`POST /api/v1/tickets/process`):** Emits PII-free structured JSON `AuditEvent` records to Python logger `api.audit` and a process-local `deque(maxlen=500)`. Raw `subject`, `description`, `query`, names, emails, secrets, and tracebacks are never logged.
+- **Persistent SQLite History (`data/runtime/ticket_history.db`):** `TicketHistoryStore` persists strictly PII-free structured outcomes (`ticket_outcomes` table) with `correlation_id` idempotency and powers the read-only analytics endpoints consumed by the Streamlit dashboard (`src/dashboard/api_client.py`). Raw customer text and PII are never stored.
 - **Known Limitations:**
-  1. Audit storage is in-memory + standard logger (not persistent, distributed, or tamper-proof).
+  1. Runtime SQLite storage is a local prototype (`data/runtime/ticket_history.db`, gitignored) and currently includes synthetic/demo evaluation traffic rather than real production traffic.
   2. RAG uses the deterministic TF-IDF baseline over an 18-document internal KB (`SemanticRetriever` is experimental and not loaded by default).
   3. Grounded generation is extractive/template-based without an external LLM.
