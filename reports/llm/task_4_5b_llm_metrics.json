@@ -1,0 +1,164 @@
+{
+  "timestamp_utc": "2026-12-07T06:55:16.334461+00:00",
+  "python_version": "3.13.5",
+  "runtime": "transformers-cpu",
+  "model_name": "D:\\qwen2.5-0.5b-instruct-local",
+  "temperature": 0.0,
+  "dataset": {
+    "path": "data/ml/test.csv",
+    "sha256": "cf88f8e25d55d15f68e6d901481057c6295f10f6dc0bb1c600f43fcb58fd9aba",
+    "sample_count": 600
+  },
+  "failures": {
+    "total_examples": 600,
+    "successful_predictions": 600,
+    "failed_predictions": 0,
+    "failure_rate": 0.0,
+    "raw_success_rate": 1.0,
+    "breakdown": {
+      "valid_prediction": 600,
+      "invalid_json": 0,
+      "missing_field": 0,
+      "invalid_label": 0,
+      "timeout": 0,
+      "runtime_error": 0
+    }
+  },
+  "latency_ms": {
+    "includes_json_parsing": true,
+    "mean_ms": 3177.634,
+    "median_ms": 3234.025,
+    "p95_ms": 3514.851,
+    "total_eval_seconds": 1906.8459
+  },
+  "intent_metrics": {
+    "accuracy": 0.4017,
+    "macro_precision": 0.1598,
+    "macro_recall": 0.2585,
+    "macro_f1": 0.1581,
+    "per_class": {
+      "Billing": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 74
+      },
+      "Technical": {
+        "precision": 0.7185,
+        "recall": 0.5865,
+        "f1": 0.6458,
+        "support": 370
+      },
+      "Account": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 55
+      },
+      "Service": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 67
+      },
+      "General": {
+        "precision": 0.0805,
+        "recall": 0.7059,
+        "f1": 0.1446,
+        "support": 34
+      }
+    },
+    "labels": [
+      "Billing",
+      "Technical",
+      "Account",
+      "Service",
+      "General"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        34,
+        0,
+        0,
+        40
+      ],
+      [
+        0,
+        217,
+        0,
+        0,
+        153
+      ],
+      [
+        0,
+        20,
+        0,
+        0,
+        35
+      ],
+      [
+        0,
+        21,
+        0,
+        0,
+        46
+      ],
+      [
+        0,
+        10,
+        0,
+        0,
+        24
+      ]
+    ]
+  },
+  "sentiment_metrics": {
+    "accuracy": 0.57,
+    "macro_precision": 0.2577,
+    "macro_recall": 0.3308,
+    "macro_f1": 0.2445,
+    "per_class": {
+      "Positive": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 13
+      },
+      "Neutral": {
+        "precision": 0.5731,
+        "recall": 0.9884,
+        "f1": 0.7255,
+        "support": 345
+      },
+      "Negative": {
+        "precision": 0.2,
+        "recall": 0.0041,
+        "f1": 0.0081,
+        "support": 242
+      }
+    },
+    "labels": [
+      "Positive",
+      "Neutral",
+      "Negative"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        13,
+        0
+      ],
+      [
+        0,
+        341,
+        4
+      ],
+      [
+        0,
+        241,
+        1
+      ]
+    ]
+  }
+}
