@@ -1,7 +1,7 @@
 # Task 4.5A — Final Evaluation & Assessment Compliance Audit
 
 **Project:** Neirah AI Customer Support System  
-**Date:** 2026-12-06  
+**Date:** 2026-12-07 (updated after Task 4.5B completion)
 **Scope:** Read-only, evidence-based compliance audit against the Neirah Tech Solution AI/ML Engineering Internship Technical Assessment requirements.
 
 ---
@@ -10,13 +10,13 @@
 
 The core engineering stack—leakage-safe ML pipeline, deterministic Decision Engine, evidence-gated RAG pipeline, FastAPI backend, PII-free SQLite history store, and 5-tab Streamlit dashboard—is implemented, integrated, and verified end-to-end (`226 passed in 46.96s` in `pytest -q`, live HTTP verification across all 7 endpoints, and 5-tab Streamlit `AppTest`).
 
-However, **one mandatory assessment requirement remains `BLOCKED`**: while the reproducible LLM evaluation harness (`scripts/evaluate_llm_baseline.py`) and mocked unit tests (`tests/test_llm_baseline.py`) are implemented and passing, **0/600 held-out test cases were evaluated** because no usable local generative LLM runtime/weights were available (`Qwen/Qwen2.5-0.5B-Instruct` download was attempted but incomplete at ~53 KB/s). Additionally, documentation updates (`docs/api.md`, `README.md`, `requirements.txt`) were identified and addressed in Task 4.5C.
+The mandatory held-out LLM baseline comparison (Task 4.5B) is now **PASS / COMPLETE**: 600/600 frozen held-out examples evaluated with `Qwen2.5-0.5B-Instruct` (`D:\qwen2.5-0.5b-instruct-local`); 0 failures (`100%` valid; Intent Accuracy `0.4017`, Macro F1 `0.1581` vs. supervised `0.9955`; Sentiment Accuracy `0.5700`, Macro F1 `0.2445` vs. supervised `0.8097`; mean latency `3177.634 ms`). Documentation updates (`docs/api.md`, `README.md`, `requirements.txt`) were identified and addressed in Task 4.5C, while remaining `PARTIAL` findings and the Demo Video gap remain.
 
 ---
 
 ## 2. Overall Readiness
 
-**NOT READY — MANDATORY GAPS REMAIN**
+**PARTIAL — MANDATORY LLM BASELINE COMPLETE (PASS); REMAINING PARTIAL FINDINGS & DEMO VIDEO GAP REMAIN**
 
 ---
 
@@ -26,7 +26,7 @@ However, **one mandatory assessment requirement remains `BLOCKED`**: while the r
 |---|---|---|---|---|
 | Dataset >= 500 tickets, documented source, leakage-safe grouped split | **PASS** | `reports/data_quality_report.md` (`8,469` raw rows, SHA-256 `b06a9cde...`), `customer_support_sentiment_labeled_v2.csv` (`4,000` sampled rows), `task_3_1_ml_split_report.md` (`2,799` train / `601` val / `600` test, `0` cross-split overlap) | Raw CSV resides in `raw/` (not `data/raw/`); `General` (`5.60%`) and `Positive` (`1.98%`) class imbalance | Document `raw/` location in `README.md`; no code fix needed |
 | >= 2 trained classifiers used in production | **PASS** | `models/intent/` (`LogisticRegression`), `models/sentiment/` (`LinearSVC`), `models/priority/` (`LogisticRegression`, supporting-only) loaded by `ModelRegistry` & `DecisionEngine` | Weak-supervision labels; Intent falls back to `Technical` on non-template `General` queries; Sentiment `Positive` recall = `0.3077`; Priority `macro_f1 = 0.2686` | Keep Priority as supporting-only; expand human-labeled data in future iteration |
-| **LLM baseline comparison on held-out examples** | **MISSING** | `scripts/evaluate_llm_baseline.py` & `tests/test_llm_baseline.py` implemented and unit-tested, but `reports/llm/task_4_5b_llm_baseline_report.md` is **BLOCKED** (`0/600` evaluated; no local generative LLM runtime/weights available; `Qwen/Qwen2.5-0.5B-Instruct` download incomplete) | Mandatory assessment comparison remains unavailable without local LLM weights or authorized hosted API | Run `scripts/evaluate_llm_baseline.py --local-files-only` once local weights or Ollama are available |
+| **LLM baseline comparison on held-out examples** | **PASS** | 600/600 frozen held-out examples evaluated with `Qwen2.5-0.5B-Instruct`; 0 failures (`100%` valid; Intent Acc `0.4017`, Macro F1 `0.1581` vs. supervised `0.9955`; Sentiment Acc `0.5700`, Macro F1 `0.2445` vs. supervised `0.8097`; Mean latency `3177.634 ms`; `reports/llm/task_4_5b_llm_metrics.json`) | Zero-shot `0.5B` baseline only; Priority excluded as `supporting_only=True` | None required; baseline complete |
 | Deterministic Decision Engine + Routing + Escalation semantics | **PASS** | `src/decision/decision_engine.py`, `decision_schemas.py`: `Billing->Finance`, `Technical->Technical Support`, `Account->Account Support`, `Service->Service Operations`, `General->Customer Support`; `escalation_reason_type` (`BUSINESS_ESCALATION`, `ML_CONFIDENCE_REVIEW`, `NONE`) | `escalation_level="Human Review"` remains shared for backward compatibility, disambiguated by `escalation_reason_type` | None required; contract is documented and tested |
 | RAG KB (18 docs) + TF-IDF vs Semantic retrieval + Evidence/Grounded Generation | **PASS** | `data/knowledge_base/knowledge_base.jsonl` (`18` docs across 5 domains), `task_4_2h_comparison_results.json`, `task_4_2e_generation_metrics.json`, `src/rag/` | Lexical/extractive grounding only (no NLI/LLM); TF-IDF OOV sensitivity on out-of-KB phrasing | Acceptable documented limitation; optionally promote semantic retriever later |
 | Required Assessment Examples 1 & 2 | **PASS** | Verified live in `task_4_4i_final_live_dashboard_verification_report.md`: Billing duplicate charge -> `Finance`/`High`/`BUSINESS_ESCALATION`/`KB-BILL-001`; POS outage -> `Technical Support`/`Critical`/`Immediate Human Escalation`/`KB-TECH-001` | Example 1 raw ML Intent predicts `Technical` (`0.7428`), safely overridden by `financial_risk` rule to `Billing`/`Finance`; Example 1 raw ML Sentiment is `Neutral` (`0.5861` margin) | Document raw ML vs rule override clearly (already done) |
@@ -125,8 +125,13 @@ From `reports/dashboard/task_4_4i_final_live_dashboard_verification_report.md` (
 
 ## 13. LLM Baseline Audit
 
-- **Status:** **`BLOCKED`** (Mandatory Submission Gap — `0/600` held-out test cases evaluated).
-- **Evidence:** Task 4.5B implemented the reproducible zero-leakage evaluator (`scripts/evaluate_llm_baseline.py`) and 4 mocked unit tests (`tests/test_llm_baseline.py`), and verified `data/ml/test.csv` (`n=600`, SHA-256 `cf88f8e25d55d15f68e6d901481057c6295f10f6dc0bb1c600f43fcb58fd9aba`). However, no pre-installed local generative LLM runtime (`ollama`, `llama.cpp`, `vllm`) or weights exist, and an attempted download of `Qwen/Qwen2.5-0.5B-Instruct` was incomplete (~16.06 MB after 5+ min at ~53 KB/s). Therefore, a valid LLM baseline comparison remains unavailable.
+- **Status:** **PASS / COMPLETE**
+- **Evidence:** 600/600 frozen held-out examples evaluated with `Qwen2.5-0.5B-Instruct`; 0 failures (`100%` valid). Evaluated on frozen `data/ml/test.csv` (`n = 600`, SHA-256 `cf88f8e25d55d15f68e6d901481057c6295f10f6dc0bb1c600f43fcb58fd9aba`) using `D:\qwen2.5-0.5b-instruct-local` via `scripts/evaluate_llm_baseline.py --local-files-only`, recorded in `reports/llm/task_4_5b_llm_baseline_report.md` and `reports/llm/task_4_5b_llm_metrics.json`.
+- **Metrics Summary:**
+  - **Intent:** Accuracy `0.4017`, Macro F1 `0.1581` (vs. supervised `EXP_05` Macro F1 `0.9955`)
+  - **Sentiment:** Accuracy `0.5700`, Macro F1 `0.2445` (vs. supervised `EXP_40` Macro F1 `0.8097`)
+  - **Validity & Latency:** `600/600` valid (`0` failures, `100%` valid); Mean `3177.634 ms`, Median `3234.025 ms`, P95 `3514.851 ms`
+  - **Scope:** Zero-shot `0.5B` baseline only (`Ticket Subject` + `Ticket Description` only, deterministic `temperature=0.0`, Priority excluded as `supporting_only=True`).
 
 ---
 
@@ -141,7 +146,7 @@ From `reports/dashboard/task_4_4i_final_live_dashboard_verification_report.md` (
 
 ## 15. Known Limitations
 
-1. Missing held-out LLM baseline comparison (mandatory).
+1. LLM baseline scope (`Qwen2.5-0.5B-Instruct`): completed on `600/600` frozen held-out examples (`0` failures), but covers a single `0.5B` zero-shot CPU baseline only (no few-shot, fine-tuning, or larger LLM comparison; Priority excluded as `supporting_only=True`).
 2. Frozen Intent model (`Technical` `61.75%` majority) classifies non-template `General` queries (e.g., support hours) as `Technical`.
 3. Sentiment `Positive` recall is `0.3077` (`79/4,000` training/eval records).
 4. Priority ML model (`macro_f1=0.2686`) is `supporting_only=True`.
@@ -152,7 +157,8 @@ From `reports/dashboard/task_4_4i_final_live_dashboard_verification_report.md` (
 
 ## 16. Mandatory Gaps Before Submission
 
-1. **Missing LLM Baseline Comparison (`Task 3.6`):** Must evaluate an LLM baseline on the held-out test set (`data/ml/test.csv` or documented stratified subset) and compare accuracy, macro F1, per-class metrics, latency, and failure modes against the frozen ML classifiers.
+- **LLM Baseline Comparison (`Task 3.6` / `Task 4.5B`): RESOLVED (PASS / COMPLETE).** 600/600 frozen held-out examples evaluated with `Qwen2.5-0.5B-Instruct`; 0 failures (`reports/llm/task_4_5b_llm_metrics.json`).
+- **Remaining Submission Gap:** Demo video URL (`GAP / NOT PROVIDED`, as tracked in `reports/final/final_technical_assessment_report.md`).
 
 ---
 
@@ -166,4 +172,4 @@ From `reports/dashboard/task_4_4i_final_live_dashboard_verification_report.md` (
 
 ## 18. Recommended Next Task
 
-**Task 4.5B — Held-Out LLM Baseline Evaluation & Comparison Report:** Run a reproducible LLM baseline evaluation (e.g., local Ollama/open-weight model or documented hosted LLM API) on the held-out `test` split (`n = 600` or documented stratified sample with explicit error/rate accounting), compare directly against the frozen Intent (`LogisticRegression`) and Sentiment (`LinearSVC`) models, and follow with a quick documentation sync (`docs/api.md`, `README.md`, `requirements.txt`).
+**Completed:** Task 4.5B (Held-Out LLM Baseline Evaluation & Comparison Report) is now **PASS / COMPLETE** (`600/600` frozen held-out examples evaluated with `Qwen2.5-0.5B-Instruct`; `0` failures). Remaining next action before final submission: provide the demo video URL and complete any downstream documentation sync (`docs/api.md`, `README.md`, `requirements.txt`, `reports/final/task_4_5c_documentation_compliance_report.md`).

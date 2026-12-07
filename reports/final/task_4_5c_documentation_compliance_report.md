@@ -1,16 +1,17 @@
 # Task 4.5C — Documentation & Assessment Compliance Finalization Report
 
 **Project:** Neirah AI Customer Support System  
-**Date:** 2026-12-06  
+**Date:** 2026-12-07 (updated after Task 4.5B completion)
+**Overall Documentation & Assessment Status:** **PARTIAL** — Core documentation and LLM baseline documentation are synchronized (`PASS / COMPLETE` for Task 4.5B), while remaining submission/documentation gaps (including Demo Video: `GAP / NOT PROVIDED`) remain.
 **Scope:** Final documentation synchronization, cross-document consistency verification, and dependency check without modifying ML models, Decision Engine rules, RAG logic, API behavior, dashboard behavior, or datasets.
 
 ---
 
 ## 1. Files Updated
 
-1. `reports/final/task_4_5a_assessment_compliance_audit.md` — Updated LLM baseline status to reflect Task 4.5B `BLOCKED` outcome (`0/600` held-out test cases evaluated; `Qwen/Qwen2.5-0.5B-Instruct` download incomplete; `scripts/evaluate_llm_baseline.py` and `tests/test_llm_baseline.py` implemented and unit-tested).
+1. `reports/final/task_4_5a_assessment_compliance_audit.md` — Updated LLM baseline status to reflect Task 4.5B **PASS / COMPLETE** outcome (`600/600` frozen held-out examples evaluated with `Qwen2.5-0.5B-Instruct`; `0` failures).
 2. `docs/api.md` — Added `GET /api/v1/analytics/summary` and `GET /api/v1/analytics/tickets`, documented persistent PII-free SQLite history (`data/runtime/ticket_history.db`), Streamlit dashboard startup (`DASHBOARD_API_BASE_URL=http://127.0.0.1:8000`), and privacy/prototype limitations.
-3. `README.md` — Rewrote to reflect complete architecture (`src/ml`, `src/decision`, `src/rag`, `src/api`, `src/dashboard`), startup commands, frozen ML/RAG metrics, `BLOCKED` LLM baseline status, and transparent known limitations.
+3. `README.md` — Updated to reflect complete architecture (`src/ml`, `src/decision`, `src/rag`, `src/api`, `src/dashboard`), startup commands, frozen ML/RAG metrics, completed `Qwen2.5-0.5B-Instruct` LLM baseline status, `PARTIAL` overall assessment status, and transparent known limitations.
 4. `requirements.txt` — Added `streamlit>=1.45.0` without altering existing dependency pins.
 5. `reports/final/task_4_5c_documentation_compliance_report.md` — This finalization report.
 
@@ -44,12 +45,16 @@ All frozen metrics preserved verbatim across `README.md` and evaluation reports:
 - **RAG Retrieval (`60` queries):** TF-IDF (production default) `R@1=0.8545`, `R@3=0.9636`, `R@5=0.9636`, `MRR=0.9060`; Semantic (experimental) `R@1=0.9273`, `R@3=1.0000`, `R@5=1.0000`, `MRR=0.9576`.
 - **RAG Evidence (`n = 40`):** `Accuracy=0.825`, `False Answer Rate=0.2174`, `False Abstention Rate=0.1176`.
 - **RAG Generation (`n = 36`):** `Grounded Response Rate=1.0`, `Citation Validity=1.0`, `Citation F1=0.9091`.
+- **LLM Baseline (`Qwen2.5-0.5B-Instruct`, zero-shot, `n = 600` frozen test):** Intent `Macro F1=0.1581` (vs. supervised `0.9955`), Sentiment `Macro F1=0.2445` (vs. supervised `0.8097`), `600/600` valid predictions (`0` failures, `0%` failure rate), mean latency `3177.634 ms` (Priority intentionally excluded as `supporting_only=True`).
 
 ---
 
-## 5. LLM Blocker Verification
+## 5. LLM Baseline Documentation Verification
 
-`reports/final/task_4_5a_assessment_compliance_audit.md`, `reports/llm/task_4_5b_llm_baseline_report.md`, and `README.md` consistently report **LLM Baseline Status: `BLOCKED`** (`0/600` evaluated; `Qwen/Qwen2.5-0.5B-Instruct` download incomplete; `scripts/evaluate_llm_baseline.py` + `tests/test_llm_baseline.py` implemented and unit-tested).
+`reports/final/task_4_5a_assessment_compliance_audit.md`, `reports/llm/task_4_5b_llm_baseline_report.md`, `reports/final/final_technical_assessment_report.md`, and `README.md` consistently report **LLM Baseline Documentation Status: PASS / COMPLETE**:
+- **Evidence:** Qwen2.5-0.5B-Instruct was evaluated on all 600 frozen held-out tickets with 600/600 valid predictions and 0 failures (`0%` failure rate).
+- **Metrics:** Intent `Macro F1 = 0.1581`, Sentiment `Macro F1 = 0.2445`, mean latency `3177.634 ms` (median `3234.025 ms`, P95 `3514.851 ms`).
+- **Framing:** This comparison evaluates zero-shot `Qwen2.5-0.5B-Instruct` versus task-specific supervised classifiers (`0.9955` Intent Macro F1, `0.8097` Sentiment Macro F1; Priority intentionally excluded from the primary LLM baseline); the result should not be generalized to all LLMs.
 
 ---
 
@@ -69,10 +74,11 @@ All frozen metrics preserved verbatim across `README.md` and evaluation reports:
 
 ## 8. Remaining Limitations
 
-1. Held-out LLM baseline comparison remains `BLOCKED` pending local generative LLM weights or Ollama runtime.
+1. **LLM baseline scope (`Qwen2.5-0.5B-Instruct`):** Completed on `600/600` frozen held-out examples (`0` failures), but covers a single `0.5B` zero-shot CPU baseline only (Priority excluded as `supporting_only=True`); not generalizable to larger, few-shot, fine-tuned, or domain-adapted LLMs.
 2. Frozen Intent model can classify non-template `General` queries (e.g., support hours) as `Technical`.
 3. `Positive` sentiment recall is `0.3077`.
 4. Priority ML model (`macro_f1=0.2686`) is `supporting-only`.
 5. RAG uses deterministic TF-IDF retrieval by default (`SemanticRetriever` is experimental) and extractive/template generation.
 6. Multi-intent tickets are represented with one primary `effective_intent` plus advisory `secondary_intents`.
 7. `data/runtime/ticket_history.db` currently contains synthetic/demo traffic rather than real production traffic.
+8. **Demo video:** `GAP / NOT PROVIDED` (remaining submission gap documented in `reports/final/final_technical_assessment_report.md`).

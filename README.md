@@ -86,14 +86,24 @@ Latest verified result: **230 passed** (`0` failed, `0` skipped).
 - **RAG Evidence & Generation (Held-Out):**
   - **Evidence (`n = 40`):** Accuracy = `0.825`, False Answer Rate = `0.2174`, False Abstention Rate = `0.1176`
   - **Generation (`n = 36`):** Grounded Response Rate = `1.0`, Citation Validity = `1.0`, Citation F1 = `0.9091`
-- **LLM Baseline Status:** **BLOCKED** (`0/600` evaluated). Evaluation harness (`scripts/evaluate_llm_baseline.py`) and mocked unit tests (`tests/test_llm_baseline.py`) are complete, but no usable local generative LLM runtime/weights are available in the environment (`Qwen/Qwen2.5-0.5B-Instruct` download incomplete).
+- **LLM Baseline (`Qwen2.5-0.5B-Instruct`, zero-shot baseline, frozen 600-ticket test set):**
+  - **Validity & Latency:** `600/600` valid predictions, `0` failures (`0%` failure rate), mean latency = `3177.634 ms` (median `3234.025 ms`, P95 `3514.851 ms`). Priority was intentionally excluded from the primary LLM baseline (`supporting_only=True`).
+  - **Supervised ML vs. LLM Comparison:**
+
+| Task | Supervised ML Macro F1 | Qwen2.5-0.5B-Instruct Macro F1 |
+|---|---:|---:|
+| Intent | 0.9955 | 0.1581 |
+| Sentiment | 0.8097 | 0.2445 |
+
+  - *Interpretation:* The baseline is a zero-shot small-model comparison. Its result should not be generalized to larger, few-shot, fine-tuned, or domain-adapted LLMs.
 
 ## Known Limitations
 
-1. **LLM Baseline Blocked:** Valid held-out LLM baseline comparison is unavailable until local generative LLM weights or Ollama are available.
+1. **Zero-Shot LLM Baseline Scope:** `Qwen2.5-0.5B-Instruct` was evaluated on `600/600` frozen held-out tickets (`0` failures), but represents a single `0.5B` zero-shot CPU baseline only (Priority excluded from the primary LLM baseline).
 2. **Frozen Intent Generalization:** Non-template `General` queries (e.g., support hours) can fall back to `Technical` due to `Technical` majority class (`61.75%`) and weak-supervision training.
 3. **Low `Positive` Sentiment Recall:** `0.3077` (`79/4,000` `Positive` examples).
 4. **Supporting-Only Priority Model:** `macro_f1 = 0.2686`; operational priority is governed by Decision Engine rules.
 5. **Deterministic TF-IDF & Extractive RAG:** TF-IDF is the production default (`SemanticRetriever` is experimental); grounded generation is extractive/template-based without NLI or an external LLM.
 6. **Multi-Intent Representation:** Primary `effective_intent` is single-label (`secondary_intents` are surfaced as advisory flags).
 7. **Synthetic Runtime DB Traffic:** `data/runtime/ticket_history.db` currently contains synthetic/demo evaluation traffic rather than real production customer traffic.
+8. **Assessment Status & Remaining Gaps:** Overall assessment status is **PARTIAL** — remaining submission gaps include the Demo Video (`GAP / NOT PROVIDED`) and the documented model/routing limitations above (see [reports/final/final_technical_assessment_report.md](reports/final/final_technical_assessment_report.md)).
